@@ -26,9 +26,11 @@ scoreboard objectives add main.temp.rank dummy "For ranking players in outros"
 #       for the sake of giving games full control over itself, anything that happens during
 #       the actual gameplay part is inside superstate 3.
 # 
-# ?minigame_id main.state --- what game is ongoing? (for states 1-4 only)
+# ?minigame_id main.state --- which round is it? (for states 1-4 only)
 #   0   = NONE          (state 0 or 5, not that it matters lol)
-#   1-6 = corresponding game
+#   1-6 = round number. the game itself is main:game display[-1], picked by vote (see main:vote/)
+#
+# ?vote_open main.state --- 1 while players can vote for the next game
 #
 execute unless score ?superstate main.state matches -2147483648..2147483647 run scoreboard players set ?superstate main.state 0
 execute unless score ?minigame_id main.state matches -2147483648..2147483647 run scoreboard players set ?minigame_id main.state 0
@@ -43,19 +45,128 @@ execute unless score ?wins_data main.state matches -2147483648..2147483647 run s
 execute unless score ?wins_it main.state matches -2147483648..2147483647 run scoreboard players set ?wins_it main.state 0
 
 
-# --- GAME NAMES ---
-#   used to call each game's api functions, and to generate the title.
-#   first object is empty because i'm 1-indexing.
-#   i would've liked to have so that every game registers its own name,
-#   but it's more convenient to be able to reorder them whenever.
-data merge storage main:game {display:[{}, \
-    {id:1,namespace:"exact",gamename:"Exactly As Told"}, \
-    {id:2,namespace:"tnttag",gamename:"TNT Tag"}, \
-    {id:3,namespace:"spleef",gamename:"Hela Havet Spleefar"}, \
-    {id:4,namespace:"mingle",gamename:"King of the Mingle"}, \
-    {id:5,namespace:"tf",gamename:"Turf Wars"}, \
-    {id:6,namespace:"qq",gamename:"One in the Quiver"}, \
-]}
+# --- GAME LIST ---
+#   every game players can vote for. rewritten on every reload, so edits take effect.
+#   main:game pool (not played yet) and main:game display (played so far, in order)
+#   are only reset at event start, in main:superstate/0/go_to_state_1, never here,
+#   so a /reload in the middle of the event keeps the history.
+#
+#   id          what main.vote holds
+#   slot        where the game sits in the vote grid (inventory.N). MUST match main:vote/check
+#   namespace   the game's datapack namespace, used to call its on/ functions
+#   gamename    typed out as the intro title
+#   color       the dye used as the game's icon, and the vote grid's glass pane color
+#   name, lore  the icon's item name and lore
+#
+#   grid (center 3x3 of the inventory, one row per category):
+#     3 tnttag  |  4 tgttos  |  5 spleef
+#    12 exact   | 13 bingo   | 14 craft
+#    21 mingle  | 22 qq      | 23 sg
+data modify storage main:game all set value []
+data modify storage main:game all append value {id:1,slot:3,namespace:"tnttag",gamename:"TNT Tag",color:"red",\
+    name:{text:"TNT Tag",color:"red"},\
+    lore:[\
+        [{text:"Category: ",color:"gray",italic:false},{text:"Movement",color:"white"}],\
+        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
+        "",\
+        {text:"- Super intense hot potato",color:"gray",italic:false},\
+        {text:"- Arenas taken from player builds on the Season 6 SMP",color:"gray",italic:false},\
+        {text:"- Survive rounds to earn 💎",color:"gray",italic:false},\
+        {text:"- Steal diamond blocks from others for extra 💎",color:"gray",italic:false},\
+        {text:"- 18 rounds across 3 arenas",color:"gray",italic:false},\
+    ]}
+data modify storage main:game all append value {id:2,slot:4,namespace:"tgttos",gamename:"TGTTOS",color:"orange",\
+    name:{text:"TGTTOS",color:"gold"},\
+    lore:[\
+        [{text:"Category: ",color:"gray",italic:false},{text:"Movement",color:"white"}],\
+        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
+        "",\
+        {text:"- Race across player builds on the Season 6 SMP",color:"gray",italic:false},\
+        {text:"- Parkour, bridging etc",color:"gray",italic:false},\
+        {text:"- Faster time = more 💎",color:"gray",italic:false},\
+        {text:"- 6 rounds, different builds in each round",color:"gray",italic:false},\
+    ]}
+data modify storage main:game all append value {id:3,slot:5,namespace:"spleef",gamename:"Everything Spleef",color:"yellow",\
+    name:{text:"Everything Spleef",color:"yellow"},\
+    lore:[\
+        [{text:"Category: ",color:"gray",italic:false},{text:"Movement",color:"white"}],\
+        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
+        "",\
+        {text:"- Swap between different types of spleef mid-round",color:"gray",italic:false},\
+        {text:"- Also various crazy random events",color:"gray",italic:false},\
+        {text:"- Round continues until 1 player remains",color:"gray",italic:false},\
+        {text:"- Survive longer = more 💎",color:"gray",italic:false},\
+        {text:"- 5 rounds",color:"gray",italic:false},\
+    ]}
+data modify storage main:game all append value {id:4,slot:12,namespace:"exact",gamename:"Exactly As Told",color:"lime",\
+    name:{text:"Exactly As Told",color:"green"},\
+    lore:[\
+        [{text:"Category: ",color:"gray",italic:false},{text:"Game sense",color:"white"}],\
+        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
+        "",\
+        {text:"- Quickly perform a simple task in each round",color:"gray",italic:false},\
+        {text:"- Tasks can be anything",color:"gray",italic:false},\
+        {text:"- Faster time = more 💎",color:"gray",italic:false},\
+        {text:"- 15 rounds",color:"gray",italic:false},\
+    ]}
+data modify storage main:game all append value {id:5,slot:13,namespace:"bingo",gamename:"Bingo Done Quick",color:"cyan",\
+    name:{text:"Bingo Done Quick",color:"dark_aqua"},\
+    lore:[\
+        [{text:"Category: ",color:"gray",italic:false},{text:"Game sense",color:"white"}],\
+        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
+        "",\
+        {text:"- Normal survival world, race to collect 25 items",color:"gray",italic:false},\
+        {text:"- Faster to obtain an item = more 💎",color:"gray",italic:false},\
+        {text:"- Bonus 💎 for every row, column or diagonal completed",color:"gray",italic:false},\
+    ]}
+data modify storage main:game all append value {id:6,slot:14,namespace:"craft",gamename:"First We Mine, Then We Craft",color:"light_blue",\
+    name:{text:"First We Mine, Then We Craft",color:"aqua"},\
+    lore:[\
+        [{text:"Category: ",color:"gray",italic:false},{text:"Game sense",color:"white"}],\
+        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
+        "",\
+        {text:"- Orders periodically appear on screen",color:"gray",italic:false},\
+        {text:"- More difficult orders are worth more 💎",color:"gray",italic:false},\
+        {text:"- First person to craft and submit the item wins the order's 💎",color:"gray",italic:false},\
+        {text:"- Custom map with regenerating resources",color:"gray",italic:false},\
+    ]}
+data modify storage main:game all append value {id:7,slot:21,namespace:"mingle",gamename:"Mandatory Mingle",color:"blue",\
+    name:{text:"Mandatory Mingle",color:"blue"},\
+    lore:[\
+        [{text:"Category: ",color:"gray",italic:false},{text:"PVP",color:"white"}],\
+        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
+        "",\
+        {text:"- Squid game mingle with even more PVP",color:"gray",italic:false},\
+        {text:"- Every round, get a number and form groups of that size",color:"gray",italic:false},\
+        {text:"- Killing people is allowed",color:"gray",italic:false},\
+        {text:"- Earn 💎 if your group size is correct",color:"gray",italic:false},\
+        {text:"- Bonus 💎 for win streaks",color:"gray",italic:false},\
+        {text:"- 15 rounds",color:"gray",italic:false},\
+    ]}
+data modify storage main:game all append value {id:8,slot:22,namespace:"qq",gamename:"One in the Quiver",color:"purple",\
+    name:{text:"One in the Quiver",color:"dark_purple"},\
+    lore:[\
+        [{text:"Category: ",color:"gray",italic:false},{text:"PVP",color:"white"}],\
+        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
+        "",\
+        {text:"- Arrows are one-hit kills, get 1 per kill or on respawn",color:"gray",italic:false},\
+        {text:"- 3 rounds with different types of projectiles",color:"gray",italic:false},\
+        {text:"- Earn 💎 per kill",color:"gray",italic:false},\
+        {text:"- Bonus 💎 on reaching 20 kills before round ends",color:"gray",italic:false},\
+    ]}
+data modify storage main:game all append value {id:9,slot:23,namespace:"sg",gamename:"Campus Survival Games",color:"pink",\
+    name:{text:"Campus Survival Games",color:"light_purple"},\
+    lore:[\
+        [{text:"Category: ",color:"gray",italic:false},{text:"PVP",color:"white"}],\
+        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
+        "",\
+        {text:"- Fight for your life on KTH Campus",color:"gray",italic:false},\
+        {text:"- Last player alive wins the round",color:"gray",italic:false},\
+        {text:"- Building is allowed",color:"gray",italic:false},\
+        {text:"- Earn 💎 per kill and per death before you",color:"gray",italic:false},\
+        {text:"- Bonus 💎 for top survivors and killers",color:"gray",italic:false},\
+        {text:"- 3 rounds",color:"gray",italic:false},\
+    ]}
 
 
 # --- BOSSBARS ---
@@ -114,3 +225,8 @@ scoreboard objectives add main.used_cos minecraft.used:minecraft.carrot_on_a_sti
 #   players tagged main.team_locked can no longer change groups
 scoreboard objectives add main.team dummy "Saved group"
 scoreboard objectives add main.team_pick trigger "Group selection"
+
+
+# --- GAME VOTE ---
+#   the id (in main:game all) of the game each player voted for. set by main:vote/macro_cast only.
+scoreboard objectives add main.vote dummy "Game vote"

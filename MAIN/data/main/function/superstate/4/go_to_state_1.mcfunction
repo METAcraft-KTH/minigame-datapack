@@ -18,6 +18,8 @@ scoreboard players set ?superstate main.state 1
 
 scoreboard players add ?minigame_id main.state 1
 
+function main:vote/open
+
 tp @a 0 65 50000
 function main:util/reset_gamerules
 gamerule fall_damage false

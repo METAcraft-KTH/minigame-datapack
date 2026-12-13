@@ -18,6 +18,7 @@ scoreboard objectives remove main.temp.stat
 scoreboard objectives remove main.used_cos
 scoreboard objectives remove main.team
 scoreboard objectives remove main.team_pick
+scoreboard objectives remove main.vote
 execute as @a run function main:team/clear
 tag @a remove main.team_locked
 

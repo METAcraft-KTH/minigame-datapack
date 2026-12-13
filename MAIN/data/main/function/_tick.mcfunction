@@ -17,6 +17,9 @@ scoreboard players reset @a[scores={main.death=1..}] main.death
 # no "player kill player" general event trigger, because that can and should be done with "execute on attacker"
 
 # detect player disconnects and rejoins
+#   in every superstate: take back vote grid items from anyone who was offline when the vote closed.
+#   if the vote is still open, main:vote/tick draws the grid again.
+clear @a[scores={main.disconnect=1..}] *[custom_data~{main_vote_item:1b}]
 execute if score ?superstate main.state matches 3 as @a[scores={main.disconnect=1..}] at @s run function main:private/call/rejoin
 scoreboard players reset @a[scores={main.disconnect=1..}] main.disconnect
 

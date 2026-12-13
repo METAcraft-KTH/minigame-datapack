@@ -447,6 +447,7 @@ MAIN manages several scoreboard objectives that you may **read** but should not 
 | `main.team` | Each player's group, `1`–`5` (see [Groups](#groups)). Locked in once a player is online when superstate 2 starts |
 | `main.team_pick` | Trigger used by the lobby group selection dialog (managed internally by MAIN) |
 | `main.used_cos` | Carrot on a stick right-clicks, reset every tick (managed internally by MAIN) |
+| `main.vote` | Each player's vote for the next game, by `id` in `main:game all` (managed internally by MAIN) |
 
 The legacy team-VS series score lives in `main.state` as two fake players,
 `?wins_data` and `?wins_it`. They are **read-only** to minigames. Only
@@ -485,7 +486,7 @@ MAIN tracks the overall event lifecycle in `?superstate main.state`:
 | `4` | GAME CLOSING — outro/stats sequence |
 | `5` | EVENT END |
 
-The current game's index (1–6) is stored in `?minigame_id main.state` during superstates 1–4.
+The current round (1–6) is stored in `?minigame_id main.state` during superstates 1–4. Players vote on which game is played; the current game's entry is `main:game display[-1]`.
 
 ---
 

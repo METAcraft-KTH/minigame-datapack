@@ -42,6 +42,11 @@ effect give @a saturation 3 1 true
 effect give @a instant_health 3 1 true
 effect give @a resistance 3 4 true
 
+# --- GAME VOTE ---
+#   closes 10 seconds before the intro, so the result can be announced
+execute if score ?vote_open main.state matches 1 run function main:vote/tick
+execute if score ?supertimer main.time matches 200 run function main:vote/close
+
 # --- SHOW FULLSCREEN TITLE TRANSITION ---
 execute if score ?supertimer main.time matches 20 run title @a times 20 20 20
 execute if score ?supertimer main.time matches 20 run title @a title {"text":"ABA","font":"hexathlon:font","shadow_color":0}
