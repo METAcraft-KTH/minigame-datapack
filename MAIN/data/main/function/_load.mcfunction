@@ -49,11 +49,12 @@ execute unless score ?wins_it main.state matches -2147483648..2147483647 run sco
 #   i would've liked to have so that every game registers its own name,
 #   but it's more convenient to be able to reorder them whenever.
 data merge storage main:game {display:[{}, \
-    {id:1,namespace:"splat",gamename:"Paint the Campus"}, \
-    {id:2,namespace:"walls",gamename:"Mini Mega Walls"}, \
-    {id:3,namespace:"exact",gamename:"Do or Die"}, \
-    {id:4,namespace:"tgttos",gamename:"WCTBWWGT"}, \
-    {id:5,namespace:"fireball_wrapper",gamename:"Not Rocket League"}, \
+    {id:1,namespace:"exact",gamename:"Exactly As Told"}, \
+    {id:2,namespace:"tnttag",gamename:"TNT Tag"}, \
+    {id:3,namespace:"spleef",gamename:"Hela Havet Spleefar"}, \
+    {id:4,namespace:"mingle",gamename:"King of the Mingle"}, \
+    {id:5,namespace:"tf",gamename:"Turf Wars"}, \
+    {id:6,namespace:"qq",gamename:"One in the Quiver"}, \
 ]}
 
 
@@ -100,16 +101,12 @@ scoreboard objectives add main.death deathCount
 scoreboard objectives add main.used_cos minecraft.used:minecraft.carrot_on_a_stick
 
 
-# --- TEAMS ---
-#   main.team is each player's saved team, and survives minigames clearing teams
-#     1 = Data, 2 = IT, 3 = Random (only until the next superstate 2 starts)
-#   main.team_pick is the trigger that the team selection dialog uses
-#   players tagged main.team_locked can no longer change teams
-scoreboard objectives add main.team dummy "Saved team"
-scoreboard objectives add main.team_pick trigger "Team selection"
-team add main.data "Data"
-team modify main.data color red
-team modify main.data prefix {text:"D ",color:"#e83d84",bold:true}
-team add main.it "IT"
-team modify main.it color light_purple
-team modify main.it prefix {text:"IT ",color:"#cc99ff",bold:true}
+# --- GROUPS ---
+#   every player competes FFA, but also belongs to a group (Data or IT) for the group leaderboard.
+#   groups are entity tags, NOT vanilla teams, so minigames are free to use /team however they like.
+#   main.team is each player's saved group
+#     1 = Data (tag main.data), 2 = IT (tag main.it), 3 = Random (only until the next superstate 2 starts)
+#   main.team_pick is the trigger that the group selection dialog uses
+#   players tagged main.team_locked can no longer change groups
+scoreboard objectives add main.team dummy "Saved group"
+scoreboard objectives add main.team_pick trigger "Group selection"

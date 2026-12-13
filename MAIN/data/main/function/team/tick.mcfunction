@@ -21,11 +21,6 @@ execute as @a[scores={main.used_cos=1..}] if items entity @s weapon.* *[custom_d
 # --- APPLY PICKS ---
 execute as @a[scores={main.team_pick=1..}] run function main:team/pick
 
-# --- RE-APPLY SAVED TEAMS ---
-#   end_game and some minigames kick players out of teams, so main.team is the source of truth
-team join main.data @a[scores={main.team=1},team=!main.data]
-team join main.it @a[scores={main.team=2},team=!main.it]
-
 # --- LET UNLOCKED PLAYERS PICK ---
 #   runs after pick, since resetting a trigger score also disables it
 scoreboard players enable @a[tag=!main.team_locked] main.team_pick

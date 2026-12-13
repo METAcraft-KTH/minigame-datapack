@@ -163,9 +163,9 @@ data modify storage main:intro gamename.howtoplay append value \
     ]
 data modify storage main:intro gamename.howtoplay append value \
     [\
-        ["",{text:"Last team standing wins.",color:"yellow",bold:1b}],\
+        ["",{text:"Last player standing wins.",color:"yellow",bold:1b}],\
         "",\
-        "The winning team takes 1 point in the best-of-5.",\
+        "Points are given for surviving and for winning.",\
         "",\
         "It's courtesy to have the last slide explain the win condition.",\
         "The intro ends after the last slide fades out!",\
@@ -375,39 +375,47 @@ execute if score @s gamename.alive matches 0 run gamemode spectator @s
 
 ## Ending the Game
 
-This event is a **best-of-5 between two teams**, `main.data` and `main.it`. The
-only thing a minigame scores is which team won it. There are three end_game
-APIs, one per outcome:
+This event is a **6-game free-for-all**. Every player competes for themselves
+and earns points with `main:api/give_points`, which a minigame calls as the
+player during the game:
 
-| Function | Outcome |
-|---|---|
-| `main:api/end_game_data` | Data won — `?wins_data main.state` goes up by 1 |
-| `main:api/end_game_it` | IT won — `?wins_it main.state` goes up by 1 |
-| `main:api/end_game` | draw / nobody won — neither counter moves |
+```mcfunction
+execute as @a[tag=gamename.alive] run function main:api/give_points {points:20,reason:"Survived round"}
+```
 
-All three do the same superstate 3 → 4 handoff; the two team variants just add
-the series point and print the standings first.
+When the game is over, hand control back to MAIN:
 
 ```mcfunction
 # Transition from superstate 3 → 4 (outro sequence)
 # This sets everyone to spectator and starts the postgame stats display.
-# Do NOT call these from outside superstate 3 — they are guarded.
-function main:api/end_game_data
-```
-
-The established pattern is a single cleanup function that dispatches on a
-`#winner` score your win/draw functions set (`1` = Data, `2` = IT, `0` = draw),
-so cleanup lives in exactly one place:
-
-```mcfunction
-# In gamename:end/finish, after all the cleanup
-execute if score #winner gamename.state matches 1 run return run function main:api/end_game_data
-execute if score #winner gamename.state matches 2 run return run function main:api/end_game_it
+# Do NOT call this from outside superstate 3 — it is guarded.
 function main:api/end_game
 ```
 
-Do **not** hand out per-player point rewards. `main:api/give_points` still
-exists for older packs, but nothing in the current five-game lineup calls it.
+### Groups
+
+On top of the FFA, every player belongs to one of two **groups**, Data or IT,
+which they pick in the lobby. Groups are **entity tags**, not vanilla teams:
+
+| Group | Tag | `main.team` |
+|---|---|---|
+| Data | `main.data` | `1` |
+| IT | `main.it` | `2` |
+
+Minigames are free to use `/team` for their own teams; that never touches
+a player's group. Select a group with `@a[tag=main.data]` / `@a[tag=main.it]`.
+Do **not** add or remove these tags from a minigame.
+
+Groups get their own leaderboard: a group's score is the combined score of its
+members, computed with `math:combined_score` (see [math/README.md](math/README.md)),
+optionally after `math:normalize` so every game is worth the same.
+**MAIN does not compute or display this yet.**
+
+### Legacy: team-VS APIs
+
+`main:api/end_game_data` and `main:api/end_game_it` are left over from the
+team-VS format. They add 1 to `?wins_data` / `?wins_it main.state` and then
+call `main:api/end_game`. New games should not call them.
 
 After calling `end_game`, your `on/gametick` will no longer be called (superstate is now 4). MAIN handles the outro from there, reading your `main:outro gamename.stats` config to display leaderboard slides.
 
@@ -429,20 +437,13 @@ MAIN manages several scoreboard objectives that you may **read** but should not 
 | `main.temp.rank` | Per-player leaderboard row used by the outro system |
 | `main.disconnect` | Tracks player disconnects (managed internally by MAIN) |
 | `main.death` | Tracks player deaths (managed internally by MAIN) |
-| `main.team` | Each player's event team: `1` = Data (team `main.data`), `2` = IT (team `main.it`). Locked in once a player is online when superstate 2 starts |
-| `main.team_pick` | Trigger used by the lobby team selection dialog (managed internally by MAIN) |
+| `main.team` | Each player's group: `1` = Data (tag `main.data`), `2` = IT (tag `main.it`). Locked in once a player is online when superstate 2 starts |
+| `main.team_pick` | Trigger used by the lobby group selection dialog (managed internally by MAIN) |
 | `main.used_cos` | Carrot on a stick right-clicks, reset every tick (managed internally by MAIN) |
 
-The best-of-5 series score lives in `main.state` as two fake players:
-
-| Fake player | Purpose |
-|---|---|
-| `?wins_data main.state` | Games won by team Data |
-| `?wins_it main.state` | Games won by team IT |
-
-Both are **read-only** to minigames — the only things that write to them are
-`main:api/end_game_data` and `main:api/end_game_it`. MAIN keeps the running
-score on the lobby actionbar and prints it after every outro.
+The legacy team-VS series score lives in `main.state` as two fake players,
+`?wins_data` and `?wins_it`. They are **read-only** to minigames. Only
+`main:api/end_game_data` and `main:api/end_game_it` write to them.
 
 ### Fake player naming conventions
 
@@ -483,17 +484,17 @@ The current game's index (1–6) is stored in `?minigame_id main.state` during s
 
 ## MAIN's Utility Functions
 
-These functions are in `main:util/` and are available for any pack to call.
+These functions are in `main:util/` and `main:api/`, and any pack can call them.
 
 ### `main:util/reset_gamerules`
 
 Resets all gamerules to their default values. Call in `on/gamestart` if your game modifies gamerules, or ensure you reset them manually in your end-game logic.
 
-### `main:util/show_standings`
+### `main:api/give_points`
 
-Prints the current best-of-5 series score to chat. MAIN already calls this from
-`end_game_data` / `end_game_it` and at the end of every outro, so a minigame
-normally has no reason to.
+Run as a player with `{points:<int>,reason:"<text>"}`. It gives them that many
+💎 through `score:add_points`, which is in a separate pack that is not in this
+repo. It also shows them the reason in chat.
 
 ---
 
