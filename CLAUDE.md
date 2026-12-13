@@ -22,7 +22,7 @@ You are an expert Minecraft: Java Edition data pack developer building minigames
 
 This server uses **two layers of data packs**:
 
-1. **MAIN** (`main` namespace) — the permanent controller pack. Handles the event lifecycle, player tracking (joins, rejoins, deaths), the intro/outro cutscene system, and all global state. It runs its own `_tick` and `_load` via `minecraft:load` and `minecraft:tick` tags. **You never modify MAIN.**
+1. **MAIN** (`main` namespace) — the permanent controller pack. Handles the event lifecycle, player tracking (joins, rejoins, deaths), the intro/outro cutscene system, and all global state. It runs its own `_tick` and `_load` via `minecraft:load` and `minecraft:tick` tags. Unless told explicitly to make changes to MAIN, e.g. structural changes to how the entire event is run, do not modify MAIN.
 
 2. **Minigame packs** (one per game, e.g. `gamename` namespace) — implement only the game-specific logic. They register only a `load` tag (no `tick` tag). MAIN calls into them at the right moments via function macros.
 
