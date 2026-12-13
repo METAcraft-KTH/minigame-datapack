@@ -21,3 +21,31 @@ tellraw @s ["[50,10,100,50,unset] -> ",{storage:"math:io",nbt:"output"}," (expec
 
 kill @e[type=minecraft:marker,tag=math.test]
 scoreboard objectives remove math.test
+
+# ------------------------------------------------------------
+# math:normalize, target 1000, both examples + one unscored marker
+#   [2340,2159,1849] -> [1000,923,791]
+#   [890,708,582] -> [1000,796,654]
+# ------------------------------------------------------------
+scoreboard objectives add math.test dummy
+scoreboard objectives add math.test.out dummy
+summon minecraft:marker ~ ~ ~ {Tags:["math.test","math.t1"]}
+summon minecraft:marker ~ ~ ~ {Tags:["math.test","math.t2"]}
+summon minecraft:marker ~ ~ ~ {Tags:["math.test","math.t3"]}
+summon minecraft:marker ~ ~ ~ {Tags:["math.test"]}
+
+scoreboard players set @e[type=minecraft:marker,tag=math.t1] math.test 2340
+scoreboard players set @e[type=minecraft:marker,tag=math.t2] math.test 2159
+scoreboard players set @e[type=minecraft:marker,tag=math.t3] math.test 1849
+function math:normalize {selector:"@e[type=minecraft:marker,tag=math.test]",objective:"math.test",output:"math.test.out",target:1000}
+tellraw @s ["[2340,2159,1849] -> [",{score:{name:"@e[type=minecraft:marker,tag=math.t1]",objective:"math.test.out"}},",",{score:{name:"@e[type=minecraft:marker,tag=math.t2]",objective:"math.test.out"}},",",{score:{name:"@e[type=minecraft:marker,tag=math.t3]",objective:"math.test.out"}},"] (expect [1000,923,791])"]
+
+scoreboard players set @e[type=minecraft:marker,tag=math.t1] math.test 890
+scoreboard players set @e[type=minecraft:marker,tag=math.t2] math.test 708
+scoreboard players set @e[type=minecraft:marker,tag=math.t3] math.test 582
+function math:normalize {selector:"@e[type=minecraft:marker,tag=math.test]",objective:"math.test",output:"math.test.out",target:1000}
+tellraw @s ["[890,708,582] -> [",{score:{name:"@e[type=minecraft:marker,tag=math.t1]",objective:"math.test.out"}},",",{score:{name:"@e[type=minecraft:marker,tag=math.t2]",objective:"math.test.out"}},",",{score:{name:"@e[type=minecraft:marker,tag=math.t3]",objective:"math.test.out"}},"] (expect [1000,796,654])"]
+
+kill @e[type=minecraft:marker,tag=math.test]
+scoreboard objectives remove math.test
+scoreboard objectives remove math.test.out
