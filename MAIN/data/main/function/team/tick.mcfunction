@@ -3,12 +3,12 @@
 # Executor:  Server
 # 
 # Runs per tick while in the lobby.
-# Hands out the team selector, opens the menu on right-click,
-# and applies team picks sent through /trigger.
+# Hands out the group selector, opens the menu on right-click,
+# and applies group picks sent through /trigger.
 # 
 # ============================================================
 
-# --- HAND OUT THE TEAM SELECTOR ---
+# --- HAND OUT THE GROUP SELECTOR ---
 #   anyone who doesn't have one anywhere in their inventory gets one
 execute as @a unless items entity @s container.* *[custom_data~{main_team_selector:1b}] unless items entity @s weapon.offhand *[custom_data~{main_team_selector:1b}] unless items entity @s player.cursor *[custom_data~{main_team_selector:1b}] unless items entity @s player.crafting.* *[custom_data~{main_team_selector:1b}] run function main:team/give_selector
 #   dropped selectors would pile up since we keep handing out new ones

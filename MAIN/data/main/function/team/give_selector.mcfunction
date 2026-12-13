@@ -1,9 +1,9 @@
 # ============================================================
 # Called by: main:team/tick
-# Executor:  Player without a team selector
+# Executor:  Player without a group selector
 # 
-# Gives the player the team selector item.
+# Gives the player the group selector item.
 # 
 # ============================================================
 
-give @s carrot_on_a_stick[custom_data={main_team_selector:1b},item_model="minecraft:book",item_name={text:"Pick your team",color:"gold"},lore=[{text:"Right-click to choose a team",color:"gray",italic:false}]]
+give @s carrot_on_a_stick[custom_data={main_team_selector:1b},item_model="minecraft:book",item_name={text:"Pick your group",color:"gold"},lore=[{text:"Right-click to choose a group",color:"gray",italic:false}]]

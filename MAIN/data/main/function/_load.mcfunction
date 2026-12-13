@@ -97,15 +97,19 @@ scoreboard players set #200 main.const 200
 scoreboard objectives add main.disconnect minecraft.custom:leave_game
 #   player death
 scoreboard objectives add main.death deathCount
-#   right-clicking the team selector
+#   right-clicking the group selector
 scoreboard objectives add main.used_cos minecraft.used:minecraft.carrot_on_a_stick
 
 
 # --- GROUPS ---
-#   every player competes FFA, but also belongs to a group (Data or IT) for the group leaderboard.
+#   every player competes FFA, but also belongs to a group for the group leaderboard.
 #   groups are entity tags, NOT vanilla teams, so minigames are free to use /team however they like.
-#   main.team is each player's saved group
-#     1 = Data (tag main.data), 2 = IT (tag main.it), 3 = Random (only until the next superstate 2 starts)
+#   main.team is each player's saved group (see main:team/pick to add one)
+#     1 = KTH, not Data (tag group.kth.notdata)
+#     2 = KTH Data      (tag group.kth.data)
+#     3 = LTU           (tag group.ltu)
+#     4 = LTH           (tag group.lth)
+#     5 = Others        (tag group.others), also where players who never pick end up
 #   main.team_pick is the trigger that the group selection dialog uses
 #   players tagged main.team_locked can no longer change groups
 scoreboard objectives add main.team dummy "Saved group"

@@ -394,17 +394,24 @@ function main:api/end_game
 
 ### Groups
 
-On top of the FFA, every player belongs to one of two **groups**, Data or IT,
-which they pick in the lobby. Groups are **entity tags**, not vanilla teams:
+On top of the FFA, every player belongs to one **group**, which they pick in
+the lobby. Players who don't pick are put in Others when the first game starts.
+Groups are **entity tags**, not vanilla teams:
 
 | Group | Tag | `main.team` |
 |---|---|---|
-| Data | `main.data` | `1` |
-| IT | `main.it` | `2` |
+| KTH, not Data | `group.kth.notdata` | `1` |
+| KTH Data | `group.kth.data` | `2` |
+| LTU | `group.ltu` | `3` |
+| LTH | `group.lth` | `4` |
+| Others | `group.others` | `5` |
 
 Minigames are free to use `/team` for their own teams; that never touches
-a player's group. Select a group with `@a[tag=main.data]` / `@a[tag=main.it]`.
+a player's group. Select a group with e.g. `@a[tag=group.ltu]`.
 Do **not** add or remove these tags from a minigame.
+
+To add a group, add it to `main:team/pick`, `main:team/clear` and the dialog in
+`main:team/open_menu`, and widen the `1..5` ranges in `pick` and `main:team/lock`.
 
 Groups get their own leaderboard: a group's score is the combined score of its
 members, computed with `math:combined_score` (see [math/README.md](math/README.md)),
@@ -437,7 +444,7 @@ MAIN manages several scoreboard objectives that you may **read** but should not 
 | `main.temp.rank` | Per-player leaderboard row used by the outro system |
 | `main.disconnect` | Tracks player disconnects (managed internally by MAIN) |
 | `main.death` | Tracks player deaths (managed internally by MAIN) |
-| `main.team` | Each player's group: `1` = Data (tag `main.data`), `2` = IT (tag `main.it`). Locked in once a player is online when superstate 2 starts |
+| `main.team` | Each player's group, `1`–`5` (see [Groups](#groups)). Locked in once a player is online when superstate 2 starts |
 | `main.team_pick` | Trigger used by the lobby group selection dialog (managed internally by MAIN) |
 | `main.used_cos` | Carrot on a stick right-clicks, reset every tick (managed internally by MAIN) |
 

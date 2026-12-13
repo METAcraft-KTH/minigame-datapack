@@ -7,7 +7,7 @@ The short, human version of [CLAUDE.md](CLAUDE.md). Paths are relative to `MAIN/
 - **MAIN** (`main` namespace) runs the whole event. It is the only pack with a `tick.json`.
 - **Minigame packs** (`exact`, `tnttag`, `spleef`, `mingle`, `tf`, `qq`) only implement the callbacks in `<ns>:on/...`, and set up their intro and outro data in `_load`.
 - The event is a **6-game free-for-all**. Players earn 💎 points individually with `main:api/give_points`.
-- Every player is also in a **group, Data or IT**, for a separate group leaderboard. Groups are the tags `main.data` / `main.it`, not vanilla teams, so minigames can use `/team` freely.
+- Every player is also in a **group** for a separate group leaderboard: `group.kth.notdata`, `group.kth.data`, `group.ltu`, `group.lth` or `group.others`. Groups are tags, not vanilla teams, so minigames can use `/team` freely.
 - **All packs are loaded the whole time.** [change_datapack](MAIN/data/main/function/superstate/4/change_datapack.mcfunction) is still an empty TODO.
 
 Two scores drive everything:
@@ -45,7 +45,7 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
 - `?supertimer` counts **down**, and the bossbar shows `MM:SS until the next game`.
 - Same lobby behaviour as state 0: group selector, actionbar, no dying.
 - At 20 ticks left, a fullscreen title wipe starts. At 0 it calls [go_to_state_2](MAIN/data/main/function/superstate/1/go_to_state_2.mcfunction), which:
-  - locks groups. Players who never picked, or picked Random, go to the smaller group ([team/lock](MAIN/data/main/function/team/lock.mcfunction)).
+  - locks groups. Players who never picked go to Others ([team/lock](MAIN/data/main/function/team/lock.mcfunction)).
   - puts everyone in spectator and hides the bossbar.
   - runs [macro_get_intro](MAIN/data/main/function/superstate/1/macro_get_intro.mcfunction) with `display[N]`. It copies `gamename`, `namespace` and the game's `main:intro <ns>.*` into `main:temp`, then summons the camera at `camera_starting_coords`.
 
@@ -105,7 +105,7 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
 - **Integer constants:** `#-1 … #200 main.const`.
 - `main:util/reset_gamerules` resets to the event's baseline, not vanilla. `main:util/reset_player` resets a player.
 - **Points:** `function main:api/give_points {points:20,reason:"Survived round"}` as the player. It calls `score:add_points`, which is in a separate pack that is not in this repo.
-- **Groups:** `@a[tag=main.data]` and `@a[tag=main.it]`. Read them, but don't add or remove the tags.
+- **Groups:** `@a[tag=group.<name>]`, e.g. `@a[tag=group.kth.data]`. Read them, but don't add or remove the tags.
 - **Group math** ([math/](math/README.md)): `math:combined_score` combines a group's scores with the Kattis formula, and `math:normalize` scales scores so the best player gets a fixed target.
 
 ## Admin
@@ -117,5 +117,5 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
 
 - **`main.iwashere` is never cleared.** It isn't set at game start either. `latejoin` fires the first time a player is online in state 3, which for game 1 is everyone, and then never again for the rest of the event. Games handle this themselves; see `exact`.
 - **The group leaderboard isn't wired into MAIN yet.** Until it is, the lobby actionbar, the standings at outro tick 402 and `announce_winner` still show the legacy series (`?wins_data` / `?wins_it`). No FFA game moves that score, so they show 0–0 and end on "DRAW".
-- **`exact` is still the team-elimination version** from the team-VS event. It reads `main.team` and calls `end_game_data` / `end_game_it`. The last FFA version is in git at `020fba2`.
+- **`exact` is still the team-elimination version** from the team-VS event. It treats `main.team` 1 and 2 as Data and IT, which are now KTH (not Data) and KTH Data, and it calls `end_game_data` / `end_game_it`. The last FFA version is in git at `020fba2`.
 - **[private/call/rejoin](MAIN/data/main/function/private/call/rejoin.mcfunction) calls `spleefmusic:sans/stop` unless the round is 3**, which is spleef's slot. This is on purpose.

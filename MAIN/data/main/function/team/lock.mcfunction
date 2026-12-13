@@ -3,16 +3,14 @@
 # Executor:  Server
 # 
 # Runs ONCE, at the start of superstate 2.
-# Places random pickers on teams, then locks in the team
-# of every online player.
+# Puts players who never picked a group in Others, then
+# locks in the group of every online player.
 # 
 # ============================================================
 
-# players who never picked get a random team too
-execute as @a[tag=!admin] unless score @s main.team matches 1..3 run scoreboard players set @s main.team 3
-
-# one player at a time, so each one sees the counts updated by the previous one
-execute as @a[scores={main.team=3},sort=random] run function main:team/assign_random
+# players who never picked go to Others, through pick so they get the message too
+execute as @a[tag=!admin] unless score @s main.team matches 1..5 run scoreboard players set @s main.team_pick 5
+execute as @a[scores={main.team_pick=5}] run function main:team/pick
 
 # lock everyone in and take the selector away
 tag @a add main.team_locked

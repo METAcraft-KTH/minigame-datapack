@@ -7,7 +7,7 @@
 # 
 # ============================================================
 
-# lock in everyone's team
+# lock in everyone's group
 function main:team/lock
 
 # iirc this doesnt show the "your gamemode has been changed" popup
