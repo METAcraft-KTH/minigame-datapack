@@ -1,6 +1,6 @@
 # ============================================================
 # exact:adv/26
-# Reward handler for task 26: Craft fletching table
+# Reward handler for task 26: Craft barrel
 # Trigger: minecraft:recipe_crafted
 #
 # Guards: the trigger is armed all game, so ignore it unless

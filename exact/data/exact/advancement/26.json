@@ -3,7 +3,7 @@
         "_": {
             "trigger": "minecraft:recipe_crafted",
             "conditions": {
-                "recipes": "minecraft:fletching_table"
+                "recipes": "minecraft:barrel"
             }
         }
     },

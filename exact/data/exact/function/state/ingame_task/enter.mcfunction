@@ -121,12 +121,25 @@ execute if score ?task exact.state matches 15 at @a[tag=!admin] run summon wande
 # Task 16: Diamond armor, full set!!
 execute if score ?task exact.state matches 16 at @a[tag=!admin] run summon armor_stand ~ ~ ~ {equipment:{head:{id:"minecraft:diamond_helmet"},chest:{id:"minecraft:diamond_chestplate"},legs:{id:"minecraft:diamond_leggings"},feet:{id:"minecraft:diamond_boots"}}}
 
+# Task 17: Make 10 emeralds!! (logs -> sticks -> sell them to a fletcher)
+# The offer is preset, since a random novice fletcher may not buy sticks at all.
+execute if score ?task exact.state matches 17 run fill 50007 99 50007 49993 99 49993 fletching_table
+execute if score ?task exact.state matches 17 at @a[tag=!admin] run summon villager ~ ~ ~ {NoAI:1b,VillagerData:{profession:"minecraft:fletcher",level:1,type:"minecraft:plains"},Offers:{Recipes:[{buy:{id:"minecraft:stick",count:32},sell:{id:"minecraft:emerald",count:1},maxUses:999}]}}
+execute if score ?task exact.state matches 17 run give @a[tag=!admin] oak_log 16
+execute if score ?task exact.state matches 17 run give @a[tag=!admin] birch_log 16
+execute if score ?task exact.state matches 17 run give @a[tag=!admin] spruce_log 16
+execute if score ?task exact.state matches 17 run give @a[tag=!admin] jungle_log 16
+execute if score ?task exact.state matches 17 run give @a[tag=!admin] acacia_log 16
+
 # Task 18: Jump into the void!! (nothing to set up -- walk off the platform)
 
 # Task 19: Quick maths!!
 execute if score ?task exact.state matches 19 as @a[tag=!admin] run function exact:state/ingame_task/task_19_book
 execute if score ?task exact.state matches 19 run scoreboard players enable @a exact.quickmath
 execute if score ?task exact.state matches 19 run scoreboard players set @a exact.quickmath 0
+
+# Task 20: Give away diamond!! (throw it, someone else picks it up)
+execute if score ?task exact.state matches 20 run give @a[tag=!admin] diamond 1
 
 # Task 21: Wololo!! (poppy -> red dye in the 2x2 grid, then dye the sheep)
 execute if score ?task exact.state matches 21 at @a[tag=!admin] run summon sheep ~ ~ ~ {Color:11b}
@@ -142,10 +155,7 @@ execute if score ?task exact.state matches 23 run fill 50007 99 50007 49993 99 4
 execute if score ?task exact.state matches 23 run fill 49998 115 49998 50002 115 50002 grass_block
 execute if score ?task exact.state matches 23 run give @a[tag=!admin] trident[enchantments={riptide:3}]
 
-# Task 24: Touch grass!! (elytra) -- the course is the waxed copper grate shell
-# around the arena, turned to grass for this round only. Nobody is teleported:
-# players take off from the platform on rockets and land on the shell.
-execute if score ?task exact.state matches 24 run fill 50028 114 49971 49971 114 50028 grass_block replace waxed_copper_grate
+# Task 24: Fly high!! (elytra and rockets from the platform, win above y130)
 execute if score ?task exact.state matches 24 run give @a[tag=!admin] elytra
 execute if score ?task exact.state matches 24 run give @a[tag=!admin] firework_rocket[fireworks={explosions:[],flight_duration:1b}] 5
 
@@ -164,6 +174,9 @@ execute if score ?task exact.state matches 25 run gamerule block_drops true
 # 64-of-everything kit, dealt into the backpack so the hotbar stays clear.
 execute if score ?task exact.state matches 26..29 run fill 50007 99 50007 49993 99 49993 crafting_table
 execute if score ?task exact.state matches 26..29 as @a[tag=!admin] run function exact:state/ingame_task/craft_kit
+
+# Task 30: Kill someone!! exact:on/gametick holds back resistance for this one
+execute if score ?task exact.state matches 30 run give @a[tag=!admin] iron_sword
 
 # Reset phase timer
 scoreboard players set ?phase_timer exact.timer 0

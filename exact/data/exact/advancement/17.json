@@ -1,0 +1,22 @@
+{
+    "criteria": {
+        "_": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": [
+                            "minecraft:emerald"
+                        ],
+                        "count": {
+                            "min": 10
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "rewards": {
+        "function": "exact:adv/17"
+    }
+}

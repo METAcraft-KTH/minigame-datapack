@@ -37,9 +37,11 @@ execute if score ?task exact.state matches 19 run scoreboard players enable @a e
 execute if score ?task exact.state matches 19 as @a[tag=!exact.win] if score @s exact.quickmath matches 1 run advancement grant @s only exact:19
 execute if score ?task exact.state matches 19 as @a if score @s exact.quickmath matches 1 run scoreboard players set @s exact.quickmath 0
 
-# Tasks 23-24: both grass courses are won by standing on a grass block
+# Task 23: win by standing on a grass block
 execute if score ?task exact.state matches 23 as @a[tag=!exact.win,tag=!admin] at @s if block ~ ~-1 ~ grass_block run advancement grant @s only exact:23
-execute if score ?task exact.state matches 24 as @a[tag=!exact.win,tag=!admin] at @s if block ~ ~-1 ~ grass_block run advancement grant @s only exact:24
+
+# Task 24: win by flying above y130
+execute if score ?task exact.state matches 24 as @a[tag=!exact.win,tag=!admin] if predicate {type:"entity_properties",entity:"this",predicate:{"minecraft:location":{position:{y:{min:130}}}}} run advancement grant @s only exact:24
 
 # Task 25: jumping on farmland tramples it back to dirt, which would eat the
 # field over 40 seconds, so keep replacing it (the crop that was on top is
@@ -73,12 +75,15 @@ execute if score ?task exact.state matches 19 run title @a[tag=!exact.win] subti
 execute if score ?task exact.state matches 21 run title @a[tag=!exact.win] subtitle "Wololo!!"
 execute if score ?task exact.state matches 22 run title @a[tag=!exact.win] subtitle "Drink water!!"
 execute if score ?task exact.state matches 23 run title @a[tag=!exact.win] subtitle "Touch grass!!"
-execute if score ?task exact.state matches 24 run title @a[tag=!exact.win] subtitle "Touch grass!!"
+execute if score ?task exact.state matches 24 run title @a[tag=!exact.win] subtitle "Fly high!!"
 execute if score ?task exact.state matches 25 run title @a[tag=!exact.win] subtitle "Make bread!!"
-execute if score ?task exact.state matches 26 run title @a[tag=!exact.win] subtitle "Craft fletching table!!"
+execute if score ?task exact.state matches 26 run title @a[tag=!exact.win] subtitle "Craft barrel!!"
 execute if score ?task exact.state matches 27 run title @a[tag=!exact.win] subtitle "Craft anvil!!"
 execute if score ?task exact.state matches 28 run title @a[tag=!exact.win] subtitle "Craft end crystal!!"
 execute if score ?task exact.state matches 29 run title @a[tag=!exact.win] subtitle "Craft smoker!!"
+execute if score ?task exact.state matches 17 run title @a[tag=!exact.win] subtitle "Make 10 emeralds!!"
+execute if score ?task exact.state matches 20 run title @a[tag=!exact.win] subtitle "Give away diamond!!"
+execute if score ?task exact.state matches 30 run title @a[tag=!exact.win] subtitle "Kill someone!!"
 
 title @a[tag=exact.win] title {"text":"SUCCESS","color":"green","bold":true}
 

@@ -1,0 +1,17 @@
+{
+    "criteria": {
+        "_": {
+            "trigger": "minecraft:thrown_item_picked_up_by_entity",
+            "conditions": {
+                "item": {
+                    "items": [
+                        "minecraft:diamond"
+                    ]
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "exact:adv/20"
+    }
+}

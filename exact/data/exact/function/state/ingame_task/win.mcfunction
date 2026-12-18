@@ -53,19 +53,22 @@ execute if score ?task exact.state matches 11 run function exact:state/ingame_ta
 execute if score ?task exact.state matches 12 run function exact:state/ingame_task/win_tellraw {verb:"should have their bow license removed!"}
 execute if score ?task exact.state matches 13 run function exact:state/ingame_task/win_tellraw {verb:"is going to save the planet!"}
 execute if score ?task exact.state matches 14 run function exact:state/ingame_task/win_tellraw {verb:"did unspeakable things to bees!"}
-execute if score ?task exact.state matches 15 run function exact:state/ingame_task/win_tellraw {verb:"took lessons from Be$o$!"}
+execute if score ?task exact.state matches 15 run function exact:state/ingame_task/win_tellraw {verb:"is a good consumer!"}
 execute if score ?task exact.state matches 16 run function exact:state/ingame_task/win_tellraw {verb:"is mining and crafting!"}
 execute if score ?task exact.state matches 18 run function exact:state/ingame_task/win_tellraw {verb:"rejects their humanity!"}
 execute if score ?task exact.state matches 19 run function exact:state/ingame_task/win_tellraw {verb:"can count better than Valve!"}
 execute if score ?task exact.state matches 21 run function exact:state/ingame_task/win_tellraw {verb:"understood the reference!"}
 execute if score ?task exact.state matches 22 run function exact:state/ingame_task/win_tellraw {verb:"is not going to systemet tonight!"}
 execute if score ?task exact.state matches 23 run function exact:state/ingame_task/win_tellraw {verb:"touched grass AND water!"}
-execute if score ?task exact.state matches 24 run function exact:state/ingame_task/win_tellraw {verb:"beelined for the grass!"}
+execute if score ?task exact.state matches 24 run function exact:state/ingame_task/win_tellraw {verb:"reached for the sky!"}
 execute if score ?task exact.state matches 25 run function exact:state/ingame_task/win_tellraw {verb:"is eating good tonight!"}
-execute if score ?task exact.state matches 26 run function exact:state/ingame_task/win_tellraw {verb:"is doing insider trading!"}
+execute if score ?task exact.state matches 26 run function exact:state/ingame_task/win_tellraw {verb:"sees a nice day for fishing!"}
 execute if score ?task exact.state matches 27 run function exact:state/ingame_task/win_tellraw {verb:"works for ACME!"}
 execute if score ?task exact.state matches 28 run function exact:state/ingame_task/win_tellraw {verb:"works for Oppenheimer!"}
 execute if score ?task exact.state matches 29 run function exact:state/ingame_task/win_tellraw {verb:"works for Gordon Ramsay!"}
+execute if score ?task exact.state matches 17 run function exact:state/ingame_task/win_tellraw {verb:"took lessons from Be$o$!"}
+execute if score ?task exact.state matches 20 run function exact:state/ingame_task/win_tellraw {verb:"is a Minecraft YouTuber!"}
+execute if score ?task exact.state matches 30 run function exact:state/ingame_task/win_tellraw {verb:"acted in self defense!"}
 
 # add to outro stats
 scoreboard players add @s exact.stats.wins 1

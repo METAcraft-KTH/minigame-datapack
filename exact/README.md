@@ -1,6 +1,6 @@
 # exact - 15-Round Task Completion Minigame
 
-A free-for-all where players have 40 seconds to complete a task. There are 27 tasks and 15 rounds, so every game plays a different random selection. See `TASKS.md` for how each one is won.
+A free-for-all where players have 40 seconds to complete a task. There are 30 tasks and 15 rounds, so every game plays a different random half of them. See `TASKS.md` for how each one is won.
 
 The task order is **shuffled every game**: `exact:on/gamestart` fills `storage exact:tasks pool` with the task numbers, and `exact:util/draw_task` pops one random entry out of it at the start of each round into `?task exact.state`. Because the entry is removed, no task repeats within a game.
 
@@ -13,8 +13,8 @@ The task order is **shuffled every game**: `exact:on/gamestart` fills `storage e
 
 ## Structure
 
-- **Advancements**: 27 triggers named `exact:1` through `exact:29` (17 and 20 are unused), one per task. Tasks with no suitable vanilla trigger use `minecraft:impossible` and are granted from `ingame_task/tick.mcfunction`
-- **Advancement Handlers**: Functions in `data/exact/function/adv/` named `1.mcfunction` through `29.mcfunction`
+- **Advancements**: 30 triggers named `exact:1` through `exact:30`, one per task. Tasks with no suitable vanilla trigger use `minecraft:impossible` and are granted from `ingame_task/tick.mcfunction`
+- **Advancement Handlers**: Functions in `data/exact/function/adv/` named `1.mcfunction` through `30.mcfunction`
   - Each handler checks if the active task (`?task`, *not* the round number) matches its task number
   - If yes, awards the `exact.win` tag to the player
   - If no, does nothing (triggered at wrong time)

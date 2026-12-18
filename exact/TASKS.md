@@ -3,7 +3,7 @@
 Source list: `../exactly_as_told.md`. Subtitles and win messages live in
 `function/state/ingame_task/tick.mcfunction` and `.../win.mcfunction`.
 
-27 tasks, 15 rounds drawn at random. Numbers 17, 20 and 30 are unused.
+30 tasks, 15 rounds: each game draws a different random half.
 
 | # | Subtitle | How it is won |
 | --- | --- | --- |
@@ -23,17 +23,20 @@ Source list: `../exactly_as_told.md`. Subtitles and win messages live in
 | 14 | Fuck bees!! | `bee_nest_destroyed`, bee nest |
 | 15 | Buy anything!! | `villager_trade` |
 | 16 | Diamond armor, full set!! | polled: `if items entity @s armor.*` |
+| 17 | Make 10 emeralds!! | `inventory_changed`, 10 emeralds |
 | 18 | Jump into the void!! | polled: y ≤ 49 |
 | 19 | Quick maths!! | `exact.quickmath` trigger from the book |
+| 20 | Give away diamond!! | `thrown_item_picked_up_by_entity`, diamond |
 | 21 | Wololo!! | `player_interacted_with_entity`, red dye + sheep |
 | 22 | Drink water!! | `consume_item`, potion |
 | 23 | Touch grass!! (riptide) | polled in `tick`: standing on grass |
-| 24 | Touch grass!! (elytra) | polled in `tick`: standing on grass (the grate shell at y114) |
+| 24 | Fly high!! | polled in `tick`: elytra, y ≥ 130 |
 | 25 | Make bread!! | `inventory_changed`, bread |
-| 26 | Craft fletching table!! | `recipe_crafted`, `minecraft:fletching_table` |
+| 26 | Craft barrel!! | `recipe_crafted`, `minecraft:barrel` |
 | 27 | Craft anvil!! | `recipe_crafted`, `minecraft:anvil` |
 | 28 | Craft end crystal!! | `recipe_crafted`, `minecraft:end_crystal` |
 | 29 | Craft smoker!! | `recipe_crafted`, `minecraft:smoker` |
+| 30 | Kill someone!! | `player_killed_entity`, player (no resistance this round) |
 
 Tasks 26-29 share the crafting-table platform and the kit in
 `function/state/ingame_task/craft_kit.mcfunction`.
