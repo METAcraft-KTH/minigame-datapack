@@ -21,7 +21,10 @@ tag @a remove exact.win
 
 # Fill the pool of tasks still to be played. exact:util/draw_task pops a
 # random entry out of this each round, so no task repeats within a game.
-data modify storage exact:tasks pool set value [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]
+# Task 24 (Fly high) is left out: the arena doesn't work with the elytra yet.
+# FIXME: fix the arena, then put the second line back in place of the first.
+data modify storage exact:tasks pool set value [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29,30]
+# data modify storage exact:tasks pool set value [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]
 
 # Arm all advancement triggers for all 30 tasks
 advancement revoke @a only exact:1

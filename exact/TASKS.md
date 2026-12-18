@@ -30,7 +30,7 @@ Source list: `../exactly_as_told.md`. Subtitles and win messages live in
 | 21 | Wololo!! | `player_interacted_with_entity`, red dye + sheep |
 | 22 | Drink water!! | `consume_item`, potion |
 | 23 | Touch grass!! (riptide) | polled in `tick`: standing on grass |
-| 24 | Fly high!! | polled in `tick`: elytra, y ≥ 130 |
+| 24 | Fly high!! | **disabled** (arena needs fixing): polled in `tick`: elytra, y ≥ 130 |
 | 25 | Make bread!! | `inventory_changed`, bread |
 | 26 | Craft barrel!! | `recipe_crafted`, `minecraft:barrel` |
 | 27 | Craft anvil!! | `recipe_crafted`, `minecraft:anvil` |

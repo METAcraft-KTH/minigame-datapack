@@ -7,8 +7,7 @@
 # iron platform. Keyed on ?task -- the task that just ran.
 # ============================================================
 
-# Clear inventories between rounds
-clear @a[tag=!admin]
+# Inventories and XP are cleared every tick in ingame_wait/tick
 effect clear @a[tag=!admin]
 
 # Task 30: heal the survivors, or the damage follows them into later rounds

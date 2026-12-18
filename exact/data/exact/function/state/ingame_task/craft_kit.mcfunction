@@ -15,10 +15,9 @@ item replace entity @s container.11 with minecraft:smooth_stone 64
 item replace entity @s container.12 with minecraft:obsidian 64
 item replace entity @s container.13 with minecraft:iron_ingot 64
 item replace entity @s container.14 with minecraft:gold_ingot 64
-item replace entity @s container.27 with minecraft:ender_pearl 16
-item replace entity @s container.28 with minecraft:oak_log 64
+item replace entity @s container.15 with minecraft:ender_pearl 16
+item replace entity @s container.17 with minecraft:oak_log 64
 item replace entity @s container.16 with minecraft:string 64
-item replace entity @s container.17 with minecraft:oak_planks 64
 item replace entity @s container.18 with minecraft:glass 64
 item replace entity @s container.19 with minecraft:ghast_tear 64
 item replace entity @s container.20 with minecraft:carrot 64
