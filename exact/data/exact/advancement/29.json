@@ -1,19 +1,13 @@
 {
-  "criteria": {
-    "_": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": [
-              "minecraft:rabbit_stew"
-            ]
-          }
-        ]
-      }
+    "criteria": {
+        "_": {
+            "trigger": "minecraft:recipe_crafted",
+            "conditions": {
+                "recipes": "minecraft:smoker"
+            }
+        }
+    },
+    "rewards": {
+        "function": "exact:adv/29"
     }
-  },
-  "rewards": {
-    "function": "exact:adv/29"
-  }
 }

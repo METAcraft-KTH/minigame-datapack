@@ -1,6 +1,6 @@
 # ============================================================
 # exact:adv/27
-# Reward handler for task 27: Craft crossbow
+# Reward handler for task 27: Craft anvil
 # Trigger: minecraft:recipe_crafted
 #
 # Guards: the trigger is armed all game, so ignore it unless

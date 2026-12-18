@@ -1,13 +1,13 @@
 {
-  "criteria": {
-    "_": {
-      "trigger": "minecraft:recipe_crafted",
-      "conditions": {
-        "recipes": "minecraft:blast_furnace"
-      }
+    "criteria": {
+        "_": {
+            "trigger": "minecraft:recipe_crafted",
+            "conditions": {
+                "recipes": "minecraft:fletching_table"
+            }
+        }
+    },
+    "rewards": {
+        "function": "exact:adv/26"
     }
-  },
-  "rewards": {
-    "function": "exact:adv/26"
-  }
 }

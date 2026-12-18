@@ -1,6 +1,6 @@
 # ============================================================
 # exact:state/ingame_task/craft_kit
-# Called by: exact:state/ingame_task/enter (tasks 26-30)
+# Called by: exact:state/ingame_task/enter (tasks 26-29)
 # Executor:  each non-admin player
 #
 # The shared kit for every crafting task. container.9 upwards is
@@ -16,6 +16,8 @@ item replace entity @s container.12 with minecraft:obsidian 64
 item replace entity @s container.13 with minecraft:iron_ingot 64
 item replace entity @s container.14 with minecraft:gold_ingot 64
 item replace entity @s container.27 with minecraft:ender_pearl 16
+item replace entity @s container.28 with minecraft:oak_log 64
+item replace entity @s container.15 with minecraft:flint 64
 item replace entity @s container.16 with minecraft:string 64
 item replace entity @s container.17 with minecraft:oak_planks 64
 item replace entity @s container.18 with minecraft:glass 64

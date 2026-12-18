@@ -23,9 +23,6 @@ tag @a remove exact.win
 # Pick this round's task (random, never repeats within a game)
 function exact:util/draw_task
 
-# How many players may finish before the round is cut short
-function exact:util/set_cutoff
-
 # Round banner
 tellraw @a [{"text":"ROUND ","color":"gold","bold":true},{"score":{"name":"?round","objective":"exact.state"}}]
 
@@ -124,22 +121,12 @@ execute if score ?task exact.state matches 15 at @a[tag=!admin] run summon wande
 # Task 16: Diamond armor, full set!!
 execute if score ?task exact.state matches 16 at @a[tag=!admin] run summon armor_stand ~ ~ ~ {equipment:{head:{id:"minecraft:diamond_helmet"},chest:{id:"minecraft:diamond_chestplate"},legs:{id:"minecraft:diamond_leggings"},feet:{id:"minecraft:diamond_boots"}}}
 
-# Task 17: Sit down!! (64 string -> wool -> wool slabs -> cushion)
-execute if score ?task exact.state matches 17 run fill 50007 99 50007 49993 99 49993 crafting_table
-execute if score ?task exact.state matches 17 run give @a[tag=!admin] string 64
-
 # Task 18: Jump into the void!! (nothing to set up -- walk off the platform)
 
 # Task 19: Quick maths!!
 execute if score ?task exact.state matches 19 as @a[tag=!admin] run function exact:state/ingame_task/task_19_book
 execute if score ?task exact.state matches 19 run scoreboard players enable @a exact.quickmath
 execute if score ?task exact.state matches 19 run scoreboard players set @a exact.quickmath 0
-
-# Task 20: Hog rider!! (craft a saddle, then mount a pig)
-execute if score ?task exact.state matches 20 run fill 50007 99 50007 49993 99 49993 crafting_table
-execute if score ?task exact.state matches 20 as @a[tag=!admin] run summon pig 50000 100 50000
-execute if score ?task exact.state matches 20 run give @a[tag=!admin] leather 3
-execute if score ?task exact.state matches 20 run give @a[tag=!admin] iron_nugget 9
 
 # Task 21: Wololo!! (poppy -> red dye in the 2x2 grid, then dye the sheep)
 execute if score ?task exact.state matches 21 at @a[tag=!admin] run summon sheep ~ ~ ~ {Color:11b}
@@ -173,10 +160,10 @@ execute if score ?task exact.state matches 25 run give @a[tag=!admin] bone_meal[
 # Harvested crops have to drop, same as task 15, or there is no wheat to bake
 execute if score ?task exact.state matches 25 run gamerule block_drops true
 
-# Tasks 26-30: crafting tasks. Same crafting-table platform and the same
+# Tasks 26-29: crafting tasks. Same crafting-table platform and the same
 # 64-of-everything kit, dealt into the backpack so the hotbar stays clear.
-execute if score ?task exact.state matches 26..30 run fill 50007 99 50007 49993 99 49993 crafting_table
-execute if score ?task exact.state matches 26..30 as @a[tag=!admin] run function exact:state/ingame_task/craft_kit
+execute if score ?task exact.state matches 26..29 run fill 50007 99 50007 49993 99 49993 crafting_table
+execute if score ?task exact.state matches 26..29 as @a[tag=!admin] run function exact:state/ingame_task/craft_kit
 
 # Reset phase timer
 scoreboard players set ?phase_timer exact.timer 0

@@ -1,7 +1,7 @@
 # ============================================================
 # exact:adv/29
-# Reward handler for task 29: Craft rabbit stew
-# Trigger: minecraft:inventory_changed
+# Reward handler for task 29: Craft smoker
+# Trigger: minecraft:recipe_crafted
 #
 # Guards: the trigger is armed all game, so ignore it unless
 # this exact task is the one currently running.

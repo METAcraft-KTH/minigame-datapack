@@ -1,13 +1,13 @@
 {
-  "criteria": {
-    "_": {
-      "trigger": "minecraft:recipe_crafted",
-      "conditions": {
-        "recipes": "minecraft:crossbow"
-      }
+    "criteria": {
+        "_": {
+            "trigger": "minecraft:recipe_crafted",
+            "conditions": {
+                "recipes": "minecraft:anvil"
+            }
+        }
+    },
+    "rewards": {
+        "function": "exact:adv/27"
     }
-  },
-  "rewards": {
-    "function": "exact:adv/27"
-  }
 }
