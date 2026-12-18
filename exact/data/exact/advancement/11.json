@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "_": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "minecraft:blindness": {}
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "exact:adv/11"
+  }
+}

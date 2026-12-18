@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "_": {
+      "trigger": "minecraft:bee_nest_destroyed",
+      "conditions": {
+        "blocks": "minecraft:bee_nest"
+      }
+    }
+  },
+  "rewards": {
+    "function": "exact:adv/14"
+  }
+}

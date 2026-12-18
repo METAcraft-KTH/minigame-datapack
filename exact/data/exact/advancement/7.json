@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "_": {
+      "trigger": "minecraft:spear_mobs",
+      "conditions": {
+        "count": 1
+      }
+    }
+  },
+  "rewards": {
+    "function": "exact:adv/7"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "_": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:milk_bucket"
+          ]
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "exact:adv/4"
+  }
+}

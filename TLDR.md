@@ -117,5 +117,4 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
 ## Gotchas
 
 - **The group leaderboard isn't wired into MAIN yet.** Until it is, the lobby actionbar, the standings at outro tick 402 and `announce_winner` still show the legacy series (`?wins_data` / `?wins_it`). No FFA game moves that score, so they show 0–0 and end on "DRAW".
-- **`exact` is still the team-elimination version** from the team-VS event. It treats `main.team` 1 and 2 as Data and IT, which are now KTH (not Data) and KTH Data, and it calls `end_game_data` / `end_game_it`. The last FFA version is in git at `020fba2`.
-- **`bingo`, `craft` and `sg` have no pack yet**, and `tgttos` and `exact` are still the team-VS versions in `.TEAM_VS_MINIGAMES/`. If a game without a pack wins the vote, its intro has no config and its `on/` calls fail.
+- **`bingo`, `craft` and `sg` have no pack yet**, and `tgttos` is still the team-VS version in `.TEAM_VS_MINIGAMES/`. If a game without a pack wins the vote, its intro has no config and its `on/` calls fail.
