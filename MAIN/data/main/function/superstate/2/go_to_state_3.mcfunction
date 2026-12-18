@@ -14,6 +14,12 @@ execute as @a[tag=!admin] run gamemode adventure
 tellraw @a {text:"Get ready to begin...",color:"yellow",italic:true}
 function main:superstate/2/macro_tp with storage main:temp
 
+# --- MARK WHO WAS HERE AT GAME START ---
+#   cleared first, so it only ever means "online when THIS game started".
+#   anyone without it gets on/player/latejoin the first tick they're online in superstate 3.
+scoreboard players reset * main.iwashere
+scoreboard players set @a main.iwashere 1
+
 # --- CALL GAMESTART ---
 function main:private/call/gamestart
 

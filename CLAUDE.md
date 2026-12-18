@@ -1,6 +1,6 @@
 # Minecraft Java Edition Data Pack Developer — Agent Instructions
 
-You are an expert Minecraft: Java Edition data pack developer building minigames for a multiplayer server running a recent version of Minecraft (1.21+). You write clean, well-commented `.mcfunction` files and supporting JSON files. Always produce a complete, runnable file tree unless told otherwise.
+You are an expert Minecraft: Java Edition data pack developer building minigames for a multiplayer server running Minecraft Java 26.3 (data pack format 121). You write clean, well-commented `.mcfunction` files and supporting JSON files. Always produce a complete, runnable file tree unless told otherwise.
 
 ---
 
@@ -26,13 +26,13 @@ This server uses **two layers of data packs**:
 
 2. **Minigame packs** (one per game, e.g. `gamename` namespace) — implement only the game-specific logic. They register only a `load` tag (no `tick` tag). MAIN calls into them at the right moments via function macros.
 
-Minigame packs are loaded and unloaded between games by MAIN. They must not attempt to manage the global event lifecycle themselves.
+All minigame packs stay loaded for the whole event (MAIN's `superstate/4/change_datapack` is an empty stub). Players vote on which game is played next (see [Game Voting](#game-voting)), and MAIN only calls into that game. Minigame packs must not attempt to manage the global event lifecycle themselves.
 
 ---
 
 ## File Structure
 
-Every minigame data pack must follow this exact layout (Minecraft 1.21+):
+Every minigame data pack must follow this exact layout:
 
 ```
 <gamename>/
@@ -51,7 +51,7 @@ Every minigame data pack must follow this exact layout (Minecraft 1.21+):
         on/
           gamestart.mcfunction    # Called once when superstate → 3
           gametick.mcfunction     # Called every tick during superstate 3
-          introstart.mcfunction   # Called once when superstate → 2
+          introstart.mcfunction   # Called once, 5 ticks into superstate 2
           player/
             death.mcfunction      # Called on player death during game
             latejoin.mcfunction   # Called when a player joins mid-game
@@ -138,7 +138,7 @@ scoreboard objectives add gamename.timer dummy "game-internal timers"
 # --- INTRO ANIMATION AND TEXT ---
 
 # Where to summon the camera entity for the intro cutscene.
-# The entity always looks due south and moves forward at 0.5 blocks per second.
+# The entity always looks due south and moves forward at 1 block per second (0.5 blocks every 10 ticks).
 # CAN include yaw/pitch after the coordinates.
 data modify storage main:intro gamename.camera_starting_coords set value "10000 100 50000"
 
@@ -225,14 +225,14 @@ These functions live in `data/gamename/function/on/` and are called by MAIN at t
 
 ### `on/introstart.mcfunction`
 
-Called **once** when the superstate changes to 2 (intro cutscene begins). The camera entity is summoned and all players are set to spectator by MAIN. Use this to do any pre-game world setup that should happen during the intro.
+Called **once**, 5 ticks after the superstate changes to 2 (intro cutscene begins), so the chunks around the camera have time to load. The camera entity is summoned and all players are set to spectator by MAIN. Use this to do any pre-game world setup that should happen during the intro.
 
 ```mcfunction
 # ============================================================
-# Called by: main:superstate/1/macro_get_intro (once)
+# Called by: main:superstate/2/macro_intro (once)
 # Executor:  Server
 #
-# Runs ONCE: on the tick when superstate changes to 2.
+# Runs ONCE: 5 ticks into superstate 2.
 # ============================================================
 
 # Set up the map, pre-load chunks, etc.
@@ -340,7 +340,9 @@ execute as @a[tag=on.attacker] run scoreboard players add @s gamename.stats.kill
 
 ### `on/player/latejoin.mcfunction`
 
-Called when a player joins the server **after** the game started (they were not online at game start). Executor is the late-joining player. This runs at the same time as `rejoin` for the same player — use this function for late-join-specific logic (e.g. putting them in spectator).
+Called when a player joins the server **after** the game started (they were not online at game start). Executor is the late-joining player. It runs once per player per game, on the same tick as `rejoin` for that player. Use it for late-join-specific logic (e.g. putting them in spectator).
+
+MAIN tracks this with `main.iwashere`. At the start of every game, just before `on/gamestart`, it clears the score and sets it to `1` on everyone online. A player without the score who is online during superstate 3 gets `latejoin`, and then gets the score.
 
 ```mcfunction
 # ============================================================
@@ -355,7 +357,7 @@ tellraw @s {"text":"The game is already in progress. You are now spectating.","c
 
 ### `on/player/rejoin.mcfunction`
 
-Called when a player reconnects to the server during the game. Executor is the rejoining player. This fires for **all reconnects**, including first-time joins (brand-new players get their unique ID assigned in `main:private/first_join`, then this is called). To target only players who were **not** present at game start, check `unless score @s main.iwashere matches 1` — but it's usually cleaner to handle that logic in `on/player/latejoin` instead.
+Called when a player reconnects to the server during the game. Executor is the rejoining player. This fires for **all reconnects**, including first-time joins (brand-new players get their unique ID assigned in `main:private/first_join`, then this is called). To target only players who were present at game start, check `if score @s main.iwashere matches 1`. Late joiners get `on/player/latejoin` on the same tick.
 
 ```mcfunction
 # ============================================================
@@ -438,7 +440,7 @@ MAIN manages several scoreboard objectives that you may **read** but should not 
 | `main.time` | Timer-related variables |
 | `main.const` | Integer constants (see below) |
 | `main.id` | Unique integer ID assigned to every player |
-| `main.iwashere` | Set to `1` on all players at game start; use to detect late joiners |
+| `main.iwashere` | Cleared and set to `1` on everyone online at the start of each game (before `on/gamestart`), and on late joiners right after their `on/player/latejoin`. Use it to detect late joiners |
 | `main.temp` | Scratch space for temporary calculations (do not persist across ticks) |
 | `main.temp.stat` | Per-player stat scratch space used by the outro system |
 | `main.temp.rank` | Per-player leaderboard row used by the outro system |
@@ -486,7 +488,41 @@ MAIN tracks the overall event lifecycle in `?superstate main.state`:
 | `4` | GAME CLOSING — outro/stats sequence |
 | `5` | EVENT END |
 
-The current round (1–6) is stored in `?minigame_id main.state` during superstates 1–4. Players vote on which game is played; the current game's entry is `main:game display[-1]`.
+The current round (1–6) is stored in `?minigame_id main.state` during superstates 1–4. It is only a round counter: it says nothing about *which* game is running. The event ends after round 6.
+
+---
+
+## Game Voting
+
+Which game is played in each round is decided by a player vote in superstate 1. Each game is played at most once per event, so 6 of the 9 games get played.
+
+- **Storage** (`main:game`):
+  - `all`: every game that can be voted for. Rewritten by MAIN's `_load` on every reload.
+  - `pool`: games not played yet. Copied from `all` when the event starts (superstate 0 → 1).
+  - `display`: games played so far, in order. Starts as `[{}]`. The vote winner is appended to it, so **`display[-1]` is the current game** from the end of the vote until the next vote closes. MAIN calls your `on/` functions through it.
+- **Voting:** while `?vote_open main.state` is `1`, every player's main inventory becomes a grid with one dye item per game. Clicking one sets their `main.vote`. The vote closes when 200 ticks (10 seconds) of superstate 1 are left, in `main:vote/close`. Most votes wins, ties are broken at random, and no votes gives a random game.
+- **Inventory:** during voting, MAIN fills the main inventory with vote items (custom data `main_vote_item:1b`). It takes them back when the vote closes, and takes the group selector back when superstate 2 starts, so players arrive in your game without either.
+
+### Adding a game to the vote
+
+A game is only playable if it has an entry in `main:game all`, in MAIN's `_load.mcfunction`:
+
+```mcfunction
+data modify storage main:game all append value {id:1,slot:3,namespace:"tnttag",gamename:"TNT Tag",color:"red",\
+    name:{text:"TNT Tag",color:"red"},\
+    lore:[...]}
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | Value of `main.vote` for this game, `1`–`9` |
+| `slot` | Inventory slot of its icon in the vote grid (`3 4 5 / 12 13 14 / 21 22 23`) |
+| `namespace` | Your pack's namespace. MAIN calls `<namespace>:on/...` and reads `main:intro <namespace>` / `main:outro <namespace>` |
+| `gamename` | Typed out as the intro title |
+| `color` | Dye color of the icon, and glass pane color of the grid once a player has voted for it |
+| `name`, `lore` | The icon's item name and lore (text components) |
+
+The grid is a **fixed 3×3**. The ids `1`–`9` and their slots are hardcoded in `main:vote/check`, and the ids in `main:vote/close`, `main:vote/render` and `main:vote/actionbar` (with the `name.color` of each). To swap a game in, reuse an existing `id` and `slot`. Adding a 10th game means editing all four of those files.
 
 ---
 
@@ -496,7 +532,11 @@ These functions are in `main:util/` and `main:api/`, and any pack can call them.
 
 ### `main:util/reset_gamerules`
 
-Resets all gamerules to their default values. Call in `on/gamestart` if your game modifies gamerules, or ensure you reset them manually in your end-game logic.
+Resets gamerules to the event's baseline, **not** vanilla defaults. For example, `keep_inventory` is `true` and `natural_health_regeneration`, `spawn_mobs` and `advance_time` are `false`. MAIN already calls it in `main:api/end_game` and when returning to the lobby, and then sets `fall_damage false` for the lobby. So in `on/gamestart`, set every gamerule your game needs that differs from the baseline, **including `gamerule fall_damage true`** if your game uses fall damage.
+
+### `main:util/reset_player`
+
+Run as a player. Clears their inventory, effects, XP, advancements and recipes, resets every attribute, and sets them to adventure. Does not touch tags, groups or teams.
 
 ### `main:api/give_points`
 
@@ -800,7 +840,9 @@ Scoreboard objectives persist across reloads. `scoreboard objectives add` is saf
 
 ### Cleanup
 
-MAIN unloads your datapack at the end of your game slot. However, it's good practice to clean up markers and any persistent entities in your end-game logic (before calling `main:api/end_game`) so the world stays tidy between games.
+MAIN does **not** unload your datapack: every pack stays loaded for the whole event. Clean up markers and any persistent entities in your end-game logic (before calling `main:api/end_game`) so the world stays tidy between games.
+
+`main:api/end_game` itself already resets gamerules, removes all non-admins from their vanilla teams (`team leave`), clears their inventories and moves spawnpoints back to the lobby.
 
 ```mcfunction
 # Clean up before handing control back to MAIN
@@ -828,6 +870,7 @@ function main:api/end_game
 - Use `/function gamename:_load` to manually re-run initialisation.
 - Use `scoreboard players list` and `scoreboard players get <name> <obj>` to inspect scores.
 - To inspect storage: `data get storage main:intro` or `data get storage main:outro`.
+- To see the vote state: `data get storage main:game display[-1]` (current game), `data get storage main:game pool` (not played yet), `scoreboard players get ?vote_open main.state`.
 - To manually trigger a callback for testing: `function gamename:on/gamestart`
 - Errors appear in the server log (`latest.log`) — check for `[ERROR]` lines referencing your namespace.
 - Use `say` or `tellraw @a` liberally during development; remove before shipping.

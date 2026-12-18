@@ -64,7 +64,7 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
 | +80, then every 200 | One how-to-play slide (6 lines) per 10 s ([show_next_slide](MAIN/data/main/function/superstate/2/show_next_slide.mcfunction)) |
 | when out of slides | [go_to_state_3](MAIN/data/main/function/superstate/2/go_to_state_3.mcfunction) |
 
-`go_to_state_3` kills the camera, sets non-admins to adventure, and teleports everyone to `player_starting_coords`, which also becomes their spawnpoint. It then calls `<ns>:on/gamestart`.
+`go_to_state_3` kills the camera, sets non-admins to adventure, and teleports everyone to `player_starting_coords`, which also becomes their spawnpoint. It then resets `main.iwashere` and sets it to 1 on everyone online, so anyone without it later is a late joiner. Finally it calls `<ns>:on/gamestart`.
 
 ### 3: In game
 - MAIN calls `<ns>:on/gametick` every tick and does nothing else. The minigame is in charge.
@@ -98,7 +98,7 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
   on/gametick          every tick in state 3; ends with main:api/end_game
   on/player/death      executor = the dead player; killer = @a[tag=on.attacker]
   on/player/rejoin     executor = player who reconnected (includes first-time joiners)
-  on/player/latejoin   executor = player without main.iwashere (see the gotcha below)
+  on/player/latejoin   executor = player who wasn't online when this game started
 ```
 
 ## Helpers games can use
@@ -116,7 +116,6 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
 
 ## Gotchas
 
-- **`main.iwashere` is never cleared.** It isn't set at game start either. `latejoin` fires the first time a player is online in state 3, which for game 1 is everyone, and then never again for the rest of the event. Games handle this themselves; see `exact`.
 - **The group leaderboard isn't wired into MAIN yet.** Until it is, the lobby actionbar, the standings at outro tick 402 and `announce_winner` still show the legacy series (`?wins_data` / `?wins_it`). No FFA game moves that score, so they show 0–0 and end on "DRAW".
 - **`exact` is still the team-elimination version** from the team-VS event. It treats `main.team` 1 and 2 as Data and IT, which are now KTH (not Data) and KTH Data, and it calls `end_game_data` / `end_game_it`. The last FFA version is in git at `020fba2`.
 - **`bingo`, `craft` and `sg` have no pack yet**, and `tgttos` and `exact` are still the team-VS versions in `.TEAM_VS_MINIGAMES/`. If a game without a pack wins the vote, its intro has no config and its `on/` calls fail.
