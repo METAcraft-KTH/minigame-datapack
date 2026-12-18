@@ -21,6 +21,9 @@ title @a title {text:"GAME!",color:"red",bold:true}
 title @a subtitle ""
 execute as @a at @s run playsound entity.ender_dragon.growl master @s ~ ~ ~ 1
 
+# --- TURN THIS GAME'S 💎 INTO ★ ---
+function main:superstate/4/macro_bank_points with storage main:game display[-1]
+
 # --- BEGIN SUPERSTATE 4 ---
 scoreboard players set ?supertimer main.time 0
 scoreboard players set ?superstate main.state 4

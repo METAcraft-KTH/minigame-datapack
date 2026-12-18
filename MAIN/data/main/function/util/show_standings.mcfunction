@@ -1,6 +1,6 @@
 # ============================================================
 # Called by: main:api/end_game_data, main:api/end_game_it,
-#            main:superstate/4/tick, main:superstate/4/go_to_state_5
+#            main:superstate/5/announce_winner
 # Executor:  Server
 #
 # Prints the best-of-5 series score to chat.

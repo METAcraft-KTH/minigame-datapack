@@ -20,6 +20,9 @@ function main:superstate/2/macro_tp with storage main:temp
 scoreboard players reset * main.iwashere
 scoreboard players set @a main.iwashere 1
 
+# --- START COUNTING THIS GAME'S 💎 FROM ZERO ---
+scoreboard players reset * main.points
+
 # --- CALL GAMESTART ---
 function main:private/call/gamestart
 

@@ -13,6 +13,10 @@ scoreboard objectives add main.iwashere dummy "Check if player was online at gam
 scoreboard objectives add main.temp dummy "Any temporary calculations"
 scoreboard objectives add main.temp.stat dummy "For holding per-player stats in outros"
 scoreboard objectives add main.temp.rank dummy "For ranking players in outros"
+#   💎 earned in the ongoing game (main:api/give_points), and the ★ they become at game end.
+#   kept for good per game in main.points.<namespace> / main.stars.<namespace>.
+scoreboard objectives add main.points dummy "💎 this game"
+scoreboard objectives add main.stars dummy "★ this game"
 
 # --- DEFAULT VARIABLE STATES ---
 #
