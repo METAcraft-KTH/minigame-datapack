@@ -9,6 +9,3 @@ clear @a[tag=!admin]
 title @a clear
 
 bossbar remove spleef:timer
-
-# pause music
-execute as @a at @s run function spleefmusic:sans/pause

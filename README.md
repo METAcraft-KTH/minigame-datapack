@@ -31,13 +31,3 @@ To use this datapack, you'll have to run a function file "tl:title" with a set o
                 |_____ If mentioned/set to true, text interprets SNBT similar to /tellraw or default /title. 
                 |_____ Can be used to animate Words, Complex SNBT or Text with Gradient. 
 ```
-
-# How to use spleefmusic
-```
-function spleefmusic:sans/play
-function spleefmusic:sans/pause
-function spleefmusic:sans/stop
-
-execute as @a at @s run function spleefmusic:sans/play
-```
-MEGALOVANIA (Smash Ultimate Ver.) by TobyFox (cover by ShinkoNet)

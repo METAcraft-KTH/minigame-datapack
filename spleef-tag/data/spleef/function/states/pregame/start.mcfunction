@@ -30,5 +30,3 @@ item replace entity @a[tag=!admin] weapon.offhand with wind_charge[use_cooldown=
 
 # set round number
 scoreboard players set ?round.number spleef.game 0
-
-execute as @a run function spleefmusic:sans/stop

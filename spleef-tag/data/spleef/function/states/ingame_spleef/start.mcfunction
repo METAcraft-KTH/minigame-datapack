@@ -39,6 +39,3 @@ function spleef:utility/map/place
 # start from round 8, give bows
 execute if score ?round.number spleef.game matches 8.. run give @a[tag=!admin] bow[enchantments={punch:1,infinity:1},unbreakable={}]
 execute if score ?round.number spleef.game matches 8.. run give @a[tag=!admin] arrow
-
-# play music
-execute as @a at @s run function spleefmusic:sans/play
