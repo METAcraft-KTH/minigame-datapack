@@ -5,6 +5,6 @@
 # ============================================================
 
 tag @s add sg.chest.counting
-# 5 minutes
-scoreboard players set @s sg.timer 6000
+# 3 minutes
+scoreboard players set @s sg.timer 3600
 function sg:chest/show_time

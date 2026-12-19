@@ -19,7 +19,9 @@ scoreboard objectives add sg.gen dummy "chest generation"
 # --- CONFIG ---
 # Round timing, in ticks
 scoreboard players set #prep_ticks sg.state 300
-scoreboard players set #play_ticks sg.state 7200
+scoreboard players set #play_ticks sg.state 8400
+# everyone alive glows from this point of the play phase (4 min)
+scoreboard players set #glow_ticks sg.state 4800
 scoreboard players set #break_ticks sg.state 200
 scoreboard players set #rounds sg.state 3
 
@@ -47,11 +49,11 @@ data modify storage main:intro sg.howtoplay append value \
 data modify storage main:intro sg.howtoplay append value \
     [\
         ["",{text:"Loot chests",color:"gold"}," are spread across campus."],\
-        "An opened chest refills 5 minutes later.",\
-        "The time left is shown above it.",\
+        "An opened chest refills 3 minutes later.",\
+        "",\
         "You can't place or break blocks.",\
         "If you die, you spectate until the next round.",\
-        "",\
+        "After 4 minutes, everyone glows!",\
     ]
 data modify storage main:intro sg.howtoplay append value \
     [\

@@ -9,6 +9,7 @@
 scoreboard players set ?phase sg.state 2
 scoreboard players set ?phase_timer sg.timer 0
 gamerule pvp false
+effect clear @a minecraft:glowing
 tag @a remove sg.dropping
 
 execute store result score #alive sg.temp if entity @a[tag=sg.alive]

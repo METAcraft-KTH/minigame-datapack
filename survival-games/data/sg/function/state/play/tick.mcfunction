@@ -16,6 +16,9 @@ execute if score #alive sg.temp matches ..1 if score ?start_count sg.state match
 execute if score #alive sg.temp matches 0 run return run function sg:state/break/enter
 execute if score ?phase_timer sg.timer >= #play_ticks sg.state run return run function sg:state/break/enter
 
+# glow everyone still alive (sg:state/break/enter clears it)
+execute if score ?phase_timer sg.timer = #glow_ticks sg.state run function sg:state/play/glow
+
 # HUD, twice a second
 scoreboard players operation #mod sg.temp = ?phase_timer sg.timer
 scoreboard players operation #mod sg.temp %= #10 main.const
