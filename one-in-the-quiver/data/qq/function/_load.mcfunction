@@ -15,7 +15,10 @@ scoreboard objectives add qq.ray_particle dummy
 scoreboard objectives add qq.timeout dummy
 scoreboard objectives add qq.in_state dummy
 scoreboard objectives add qq.time_alive dummy
-scoreboard objectives add var dummy
+scoreboard objectives add qq.temp dummy
+
+# Stats (outro)
+scoreboard objectives add qq.stats.kills dummy "Kills"
 
 # Internal state defaults
 execute unless score ?state qq.game matches -2147483648..2147483647 run scoreboard players set ?state qq.game -1
@@ -23,9 +26,8 @@ scoreboard players add mode qq.config 0
 scoreboard players add raySize qq.config 0
 scoreboard players set #100 qq.raycast 100
 scoreboard players set #20 qq.raycast 20
-scoreboard players set #20 var 20
-scoreboard players set #60 var 60
-scoreboard players set #80 var 80
+scoreboard players set #20 qq.temp 20
+scoreboard players set #80 qq.temp 80
 
 # Game states
 scoreboard players set state.init qq.config -1
@@ -59,4 +61,4 @@ data modify storage main:intro qq.howtoplay append value ["Modes rotate each rou
 
 # Outro configuration consumed by MAIN
 data modify storage main:outro qq.stats set value []
-data modify storage main:outro qq.stats append value {objective:"qq.Points",name:"Top players:",sortby:">",prefix:"",suffix:" pts",numberformat:0}
+data modify storage main:outro qq.stats append value {objective:"qq.stats.kills",name:"Most kills:",sortby:">",prefix:"",suffix:" kills",numberformat:0}

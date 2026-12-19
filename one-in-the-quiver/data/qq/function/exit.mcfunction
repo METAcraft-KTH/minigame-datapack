@@ -1,29 +1,23 @@
-# This function is called when the game ends.
-# It is meant to reset everything just before the next game initializes.
+# ============================================================
+# qq:exit
+# Called by: qq:states/postgame/next_mode, right before main:api/end_game
+# Executor:  Server
+#
+# Cleans up what this game leaves behind. end_game itself already
+# resets gamerules, team-leaves players and clears inventories.
+# ============================================================
 
-# Remove scoreboards
 scoreboard players reset * qq.game
-# Remove bossbar
-bossbar remove qq:timer
-# reset gamerules
-function qq:exit_gamerule
-
-
-## !!!EDIT BELOW!!! CHECKLIST OF THINGS TO RESET:
-
-# spawnpoints
-# inventories (+ ender chest if used)
-# tags
-# scoreboard values
-team remove qq.yellow
-team remove qq.gold
-team remove qq.red
-team remove qq.players
-tag @e remove hit
-tag @a remove qq.dead
-
-# Clear scoreboard display managed by this minigame
+scoreboard players reset * qq.in_state
+bossbar set qq:timer visible false
 scoreboard objectives setdisplay sidebar
 
-#Run exit callback
-function #qq:exit
+kill @e[type=arrow]
+kill @e[type=trident]
+kill @e[type=item]
+team remove qq.players
+
+tag @e remove hit
+tag @a remove qq.dead
+xp set @a 0 levels
+xp set @a 0 points

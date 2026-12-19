@@ -2,12 +2,12 @@ execute if entity @s[gamemode=creative] run return 0
 
 
 ## Title
-scoreboard players operation .sec var = #80 var
-scoreboard players operation .sec var -= @s qq.time_alive
-scoreboard players operation .sec var /= #20 var
+scoreboard players operation .sec qq.temp = #80 qq.temp
+scoreboard players operation .sec qq.temp -= @s qq.time_alive
+scoreboard players operation .sec qq.temp /= #20 qq.temp
 title @s times 0 2 0
 title @s title ""
-title @s subtitle ["",{"text":"Spawning in ","color":"yellow"},{"score":{"name":".sec","objective":"var"},"bold":true,"color":"gold"}]
+title @s subtitle ["",{"text":"Spawning in ","color":"yellow"},{"score":{"name":".sec","objective":"qq.temp"},"bold":true,"color":"gold"}]
 
 ## Spectate
 execute if entity @s[tag=qq.jumpJustDown] run spectate @e[tag=qq.spectate,tag=qq.active_arena,limit=1,sort=random,distance=1..] @s

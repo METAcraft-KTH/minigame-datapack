@@ -1,10 +1,9 @@
 # ============================================================
 # qq:on/player/latejoin
-# Called by: MAIN when a player joins mid-game
-# Executor: Late-joining player
+# Called by: main:private/call/latejoin
+# Executor:  Player who joined after game start
 # ============================================================
 
-gamemode adventure @s
-tp @s 59937 100 50024
-#gamemode spectator @s
-#tellraw @s {"text":"The game is already in progress. You are now spectating.","color":"yellow"}
+# Not an elimination game: drop them into the current mode
+tellraw @s {"text":"One in the Quiver is in progress! Get kills to earn 💎.","color":"yellow"}
+function qq:join

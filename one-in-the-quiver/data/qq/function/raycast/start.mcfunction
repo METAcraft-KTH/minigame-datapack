@@ -12,16 +12,16 @@ function qq:raycast/sfx
 scoreboard players set .itt qq.raycast 400
 
 # reset count
-scoreboard players set %count var 0
+scoreboard players set %count qq.temp 0
 
 # start loop
 execute as @e[type=marker,tag=raycaster] run function qq:raycast/loop
 
 # hit count
-#execute as @e[tag=hit] run scoreboard players add %count var 1
+#execute as @e[tag=hit] run scoreboard players add %count qq.temp 1
 
 # display collateral
-execute if score %count var matches 2.. run tellraw @a {"text":"COLLATERAL","bold":true,"color":"gold"}
+execute if score %count qq.temp matches 2.. run tellraw @a {"text":"COLLATERAL","bold":true,"color":"gold"}
 
 # cleanup
 #say @e[tag=hit]

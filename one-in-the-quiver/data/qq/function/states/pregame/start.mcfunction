@@ -32,6 +32,7 @@ execute as @a[tag=!admin] run clear @s arrow
 
 # reset scores
 scoreboard players reset * qq.Points
+scoreboard players set #num20kills qq.temp 0
 xp set @a 0 levels
 xp set @a 0 points
 

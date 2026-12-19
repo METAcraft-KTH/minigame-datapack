@@ -11,7 +11,7 @@
 scoreboard players set mode qq.config 0
 
 # Reset per-match counters
-scoreboard players set #num20kills qq.Points 0
+scoreboard players reset * qq.stats.kills
 scoreboard players set @a[tag=!admin] qq.time_alive 200
 scoreboard players set @a[tag=!admin] qq.in_state 0
 tag @a remove qq.dead

@@ -1,5 +1,5 @@
 tag @s add hit
-scoreboard players add %count var 1
+scoreboard players add %count qq.temp 1
 
 #say @s was hit by @n[tag=thisOwner]
 

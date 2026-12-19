@@ -1,7 +1,4 @@
-### this function runs every tick, as it is called by qq:tick with no conditions. do what you want with it.
-
-# menu
-function qq:utility/menu/tick
+### Runs every tick during superstate 3 (called by qq:_tick).
 
 # projectile
 function qq:utility/projectile/tick

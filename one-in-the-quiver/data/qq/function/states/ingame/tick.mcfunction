@@ -2,30 +2,24 @@
 
 # increment timer
 scoreboard players add ?timer qq.game 1
-# calculate remaining time
-scoreboard players operation #remainingseconds qq.game = time.ingame qq.config
-scoreboard players operation #remainingseconds qq.game -= ?timer qq.game
-scoreboard players operation #remainingseconds qq.game /= #20 main.const
-scoreboard players operation #displayminutes qq.game = #remainingseconds qq.game
-scoreboard players operation #displayminutes qq.game /= #60 main.const
-scoreboard players operation #displayseconds qq.game = #remainingseconds qq.game
-scoreboard players operation #displayseconds qq.game %= #60 main.const
+# calculate remaining time (MAIN number providers, rounded up)
+scoreboard players operation #ticks main.temp = time.ingame qq.config
+scoreboard players operation #ticks main.temp -= ?timer qq.game
+execute store result score #min qq.temp run compute default integer main:time/min
+execute store result score #sec_tens qq.temp run compute default integer main:time/sec_tens
+execute store result score #sec_ones qq.temp run compute default integer main:time/sec_ones
 # display remaining time
 # One in the Quiver
-execute if score mode qq.config matches 0 if score #displayseconds qq.game matches ..9 run bossbar set qq:timer name ["One in the Quiver ends in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":0",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
-execute if score mode qq.config matches 0 if score #displayseconds qq.game matches 10.. run bossbar set qq:timer name ["One in the Quiver ends in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
+execute if score mode qq.config matches 0 run bossbar set qq:timer name ["One in the Quiver ends in ",{"score":{"name":"#min","objective":"qq.temp"}},":",{"score":{"name":"#sec_tens","objective":"qq.temp"}},{"score":{"name":"#sec_ones","objective":"qq.temp"}}]
 
 # Ray Tag
-execute if score mode qq.config matches 1 if score #displayseconds qq.game matches ..9 run bossbar set qq:timer name ["Ray Tag ends in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":0",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
-execute if score mode qq.config matches 1 if score #displayseconds qq.game matches 10.. run bossbar set qq:timer name ["Ray Tag ends in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
+execute if score mode qq.config matches 1 run bossbar set qq:timer name ["Ray Tag ends in ",{"score":{"name":"#min","objective":"qq.temp"}},":",{"score":{"name":"#sec_tens","objective":"qq.temp"}},{"score":{"name":"#sec_ones","objective":"qq.temp"}}]
 
 # Quake Mode
-execute if score mode qq.config matches 2 if score #displayseconds qq.game matches ..9 run bossbar set qq:timer name ["Quake Mode ends in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":0",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
-execute if score mode qq.config matches 2 if score #displayseconds qq.game matches 10.. run bossbar set qq:timer name ["Quake Mode ends in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
+execute if score mode qq.config matches 2 run bossbar set qq:timer name ["Quake Mode ends in ",{"score":{"name":"#min","objective":"qq.temp"}},":",{"score":{"name":"#sec_tens","objective":"qq.temp"}},{"score":{"name":"#sec_ones","objective":"qq.temp"}}]
 
 # Ghost Trick
-execute if score mode qq.config matches 3 if score #displayseconds qq.game matches ..9 run bossbar set qq:timer name ["Trident Trick ends in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":0",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
-execute if score mode qq.config matches 3 if score #displayseconds qq.game matches 10.. run bossbar set qq:timer name ["Trident Trick ends in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
+execute if score mode qq.config matches 3 run bossbar set qq:timer name ["Trident Trick ends in ",{"score":{"name":"#min","objective":"qq.temp"}},":",{"score":{"name":"#sec_tens","objective":"qq.temp"}},{"score":{"name":"#sec_ones","objective":"qq.temp"}}]
 
 
 execute store result bossbar qq:timer value run scoreboard players get ?timer qq.game

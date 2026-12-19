@@ -2,22 +2,18 @@
 
 # increment timer
 scoreboard players add ?timer qq.game 1
-# calculate remaining time
-scoreboard players operation #remainingseconds qq.game = time.postgame qq.config
-scoreboard players operation #remainingseconds qq.game -= ?timer qq.game
-scoreboard players operation #remainingseconds qq.game /= #20 main.const
-scoreboard players operation #displayminutes qq.game = #remainingseconds qq.game
-scoreboard players operation #displayminutes qq.game /= #60 main.const
-scoreboard players operation #displayseconds qq.game = #remainingseconds qq.game
-scoreboard players operation #displayseconds qq.game %= #60 main.const
+# calculate remaining time (MAIN number providers, rounded up)
+scoreboard players operation #ticks main.temp = time.postgame qq.config
+scoreboard players operation #ticks main.temp -= ?timer qq.game
+execute store result score #min qq.temp run compute default integer main:time/min
+execute store result score #sec_tens qq.temp run compute default integer main:time/sec_tens
+execute store result score #sec_ones qq.temp run compute default integer main:time/sec_ones
 # display remaining time
 # if not last mode
-execute unless score mode qq.config matches 3 if score #displayseconds qq.game matches ..9 run bossbar set qq:timer name ["Travelling to next mode in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":0",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
-execute unless score mode qq.config matches 3 if score #displayseconds qq.game matches 10.. run bossbar set qq:timer name ["Travelling to next mode in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
+execute unless score mode qq.config matches 3 run bossbar set qq:timer name ["Travelling to next mode in ",{"score":{"name":"#min","objective":"qq.temp"}},":",{"score":{"name":"#sec_tens","objective":"qq.temp"}},{"score":{"name":"#sec_ones","objective":"qq.temp"}}]
 
 # if last mode
-execute if score mode qq.config matches 3 if score #displayseconds qq.game matches ..9 run bossbar set qq:timer name ["Returning to lobby in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":0",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
-execute if score mode qq.config matches 3 if score #displayseconds qq.game matches 10.. run bossbar set qq:timer name ["Returning to lobby in ",{"score": {"name": "#displayminutes","objective": "qq.game"}},":",{"score": {"name": "#displayseconds","objective": "qq.game"}}]
+execute if score mode qq.config matches 3 run bossbar set qq:timer name ["Returning to lobby in ",{"score":{"name":"#min","objective":"qq.temp"}},":",{"score":{"name":"#sec_tens","objective":"qq.temp"}},{"score":{"name":"#sec_ones","objective":"qq.temp"}}]
 
 execute store result bossbar qq:timer value run scoreboard players get ?timer qq.game
 
