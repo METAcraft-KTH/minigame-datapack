@@ -13,9 +13,13 @@
 scoreboard players add @a main.points 0
 scoreboard players set @a main.stars 0
 
-# the best player gets 1000 ⭐, everyone else ceil(💎 * 1000 / best)
+# the best player gets the round's target ⭐ (1000 in game 1 up to 2000 in game 6, see main:util/get_multiplier),
+# everyone else ceil(💎 * target / best)
 # ponytail: only players online at game end are converted and saved. Anyone offline loses this game's ⭐.
-function math:normalize {selector:"@a",objective:"main.points",output:"main.stars",target:1000}
+function main:util/get_multiplier
+data modify storage main:temp normalize set value {selector:"@a",objective:"main.points",output:"main.stars"}
+data modify storage main:temp normalize.target set from storage main:temp multiplier.target
+function math:normalize with storage main:temp normalize
 
 $scoreboard objectives add main.points.$(namespace) dummy
 $scoreboard objectives add main.stars.$(namespace) dummy

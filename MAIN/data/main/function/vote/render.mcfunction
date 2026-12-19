@@ -18,6 +18,9 @@ execute store result storage main:temp vote.id int 1 run scoreboard players get 
 execute if score @s main.vote matches 1.. run function main:vote/macro_get_pane with storage main:temp vote
 function main:vote/macro_fill_panes with storage main:temp vote
 
+# ⭐ multiplier of this round, for the tooltips
+function main:util/get_multiplier
+
 # games. played ones aren't in the pool, so the macro call fails and their slot keeps its pane.
 function main:vote/macro_draw_game with storage main:game pool[{id:1}]
 function main:vote/macro_draw_game with storage main:game pool[{id:2}]

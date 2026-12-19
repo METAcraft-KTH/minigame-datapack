@@ -1,0 +1,24 @@
+{
+    "type": "minecraft:set_lore",
+    "mode": "append",
+    "lore": [
+        "",
+        [
+            {
+                "text": "Game 1 grants ",
+                "color": "white",
+                "italic": false
+            },
+            {
+                "text": "1.0x ⭐",
+                "color": "gold"
+            },
+            "."
+        ],
+        {
+            "text": "Later games have higher multipliers!",
+            "color": "white",
+            "italic": false
+        }
+    ]
+}

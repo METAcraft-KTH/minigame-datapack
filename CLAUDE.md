@@ -548,7 +548,8 @@ their `main.points` and shows them the reason in chat.
 
 `main.points` is reset at the start of every game. In `main:api/end_game`,
 `main:superstate/4/macro_bank_points` normalizes it into `main.stars` (the best
-player gets 1000 ⭐) with `math:normalize`, and copies both into
+player gets 1000 ⭐ in game 1, 1125, 1250, 1500, 1750 and 2000 in game 6,
+from `main:util/get_multiplier`, which the vote tooltips also show) with `math:normalize`, and copies both into
 `main.points.<namespace>` and `main.stars.<namespace>` for good. Only players
 online at that moment are converted. The outro always opens with a "Final scores"
 slide (`numberformat` 4, 💎 → ⭐) before the game's own slides. Minigames should not write to any of these objectives.

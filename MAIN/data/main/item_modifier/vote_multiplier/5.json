@@ -1,0 +1,24 @@
+{
+    "type": "minecraft:set_lore",
+    "mode": "append",
+    "lore": [
+        "",
+        [
+            {
+                "text": "Game 5 grants ",
+                "color": "white",
+                "italic": false
+            },
+            {
+                "text": "1.75x ⭐",
+                "color": "gold"
+            },
+            "."
+        ],
+        {
+            "text": "Later games have higher multipliers!",
+            "color": "white",
+            "italic": false
+        }
+    ]
+}
