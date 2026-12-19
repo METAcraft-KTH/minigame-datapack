@@ -21,7 +21,7 @@ execute as @e[type=marker,tag=raycaster] run function qq:raycast/loop
 #execute as @e[tag=hit] run scoreboard players add %count qq.temp 1
 
 # display collateral
-execute if score %count qq.temp matches 2.. run tellraw @a {"text":"COLLATERAL","bold":true,"color":"gold"}
+execute if score %count qq.temp matches 2.. run tellraw @a [{text:"",bold:true,color:"gold"},{selector:"@s"}," MULTIKILL!"]
 
 # cleanup
 #say @e[tag=hit]
