@@ -11,6 +11,7 @@ title @a times 0 20 20
 title @a title {"text":"ABA","font":"hexathlon:font","shadow_color":0}
 
 setworldspawn 0 64 50000
+scoreboard objectives setdisplay sidebar main.stars.total
 
 # --- DECLARE THE SERIES WINNER ---
 #   after the screen wipe above has cleared, so it doesn't get overwritten

@@ -45,6 +45,8 @@ scoreboard objectives remove main.temp.stat
 scoreboard objectives remove main.temp.rank
 scoreboard objectives remove main.points
 scoreboard objectives remove main.stars
+scoreboard objectives remove main.stars.total
+scoreboard objectives remove admin.groups
 scoreboard objectives remove main.disconnect
 scoreboard objectives remove main.death
 scoreboard objectives remove main.used_cos

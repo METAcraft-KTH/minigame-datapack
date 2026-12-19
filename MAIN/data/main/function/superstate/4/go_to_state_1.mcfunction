@@ -20,6 +20,9 @@ scoreboard players add ?minigame_id main.state 1
 
 function main:vote/open
 
+# cumulative ⭐ on the sidebar until the next game starts (cleared in main:superstate/1/go_to_state_2)
+scoreboard objectives setdisplay sidebar main.stars.total
+
 tp @a 0 65 50000
 function main:util/reset_gamerules
 gamerule fall_damage false

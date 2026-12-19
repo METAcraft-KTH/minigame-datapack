@@ -17,6 +17,8 @@ scoreboard objectives add main.temp.rank dummy "For ranking players in outros"
 #   kept for good per game in main.points.<namespace> / main.stars.<namespace>.
 scoreboard objectives add main.points dummy "💎 this game"
 scoreboard objectives add main.stars dummy "⭐ this game"
+#   ⭐ summed over every game so far, shown on the sidebar between games.
+scoreboard objectives add main.stars.total dummy {text:"⭐ Total",color:"gold",bold:true}
 
 # --- DEFAULT VARIABLE STATES ---
 #

@@ -19,6 +19,7 @@ execute as @a run gamemode spectator
 
 # hide bossbar and stuff
 bossbar set main:timer visible false
+scoreboard objectives setdisplay sidebar
 
 function main:superstate/1/macro_get_intro with storage main:game display[-1]
 

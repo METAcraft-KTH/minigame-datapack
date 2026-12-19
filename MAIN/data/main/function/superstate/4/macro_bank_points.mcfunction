@@ -23,5 +23,8 @@ function math:normalize with storage main:temp normalize
 
 $scoreboard objectives add main.points.$(namespace) dummy
 $scoreboard objectives add main.stars.$(namespace) dummy
+# sidebar title for admin:stats/game
+$scoreboard objectives modify main.stars.$(namespace) displayname "⭐ $(gamename)"
 $execute as @a run scoreboard players operation @s main.points.$(namespace) = @s main.points
 $execute as @a run scoreboard players operation @s main.stars.$(namespace) = @s main.stars
+execute as @a run scoreboard players operation @s main.stars.total += @s main.stars

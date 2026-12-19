@@ -451,6 +451,7 @@ MAIN manages several scoreboard objectives that you may **read** but should not 
 | `main.team_pick` | Trigger used by the lobby group selection dialog (managed internally by MAIN) |
 | `main.used_cos` | Carrot on a stick right-clicks, reset every tick (managed internally by MAIN) |
 | `main.points` / `main.stars` | 💎 earned in the ongoing game, and the ⭐ they became at game end (see [`main:api/give_points`](#mainapigive_points)) |
+| `main.stars.total` | ⭐ summed over every game so far, added to in `macro_bank_points`. Shown on the sidebar between games (superstates 1 after game 1, and 5) |
 | `main.points.<ns>` / `main.stars.<ns>` | 💎 and ⭐ each player got from the game with namespace `<ns>`, kept for the whole event |
 | `main.vote` | Each player's vote for the next game, by `id` in `main:game all` (managed internally by MAIN) |
 
