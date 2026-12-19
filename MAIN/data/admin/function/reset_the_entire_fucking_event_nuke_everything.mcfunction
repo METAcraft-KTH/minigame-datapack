@@ -11,6 +11,9 @@
 
 # --- STOP ANYTHING STILL SCHEDULED ---
 schedule clear main:superstate/5/announce_winner
+schedule clear main:superstate/5/print_groups_sum
+schedule clear main:superstate/5/print_groups_kattis
+kill @e[type=marker,tag=main.rank.group]
 
 # --- MAIN'S ENTITIES AND BOSSBAR ---
 kill @e[type=block_display,tag=main.camera]
@@ -27,6 +30,7 @@ setworldspawn 0 64 50000
 execute as @a run function main:team/clear
 tag @a remove main.team_locked
 tag @a remove main.outro.best
+tag @a remove main.rank.todo
 tag @a remove on.attacker
 
 # --- GAMERULES (lobby baseline) ---

@@ -12,8 +12,10 @@ title @a title {"text":"ABA","font":"hexathlon:font","shadow_color":0}
 
 setworldspawn 0 64 50000
 scoreboard objectives setdisplay sidebar main.stars.total
+# players run around in the lobby while the final standings come in
+gamerule fall_damage false
 
-# --- DECLARE THE SERIES WINNER ---
+# --- DECLARE THE WINNER AND PRINT THE FINAL STANDINGS ---
 #   after the screen wipe above has cleared, so it doesn't get overwritten
 schedule function main:superstate/5/announce_winner 40t replace
 

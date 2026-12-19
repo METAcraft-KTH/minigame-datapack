@@ -27,6 +27,11 @@ $data modify storage bingo:tmp give.reason set value "Found $(name)"
 $execute if score #n bingo.temp matches 0 run data modify storage bingo:tmp give.reason set value "First to find $(name)!"
 function main:api/give_points with storage bingo:tmp give
 
+# Announce: n players had it before @s, so @s is number n+1
+scoreboard players operation #place bingo.temp = #n bingo.temp
+scoreboard players add #place bingo.temp 1
+$tellraw @a ["",{selector:"@s"}," was number ",{score:{name:"#place",objective:"bingo.temp"},color:"aqua"}," to obtain ",{text:"$(name)",color:"yellow"},"!"]
+
 # --- LINES ---
 # id is <column><row>. Diagonals only count if this cell is on them,
 # so a diagonal finished earlier isn't paid out again.
