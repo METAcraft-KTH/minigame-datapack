@@ -13,7 +13,7 @@
 scoreboard players add @a main.points 0
 scoreboard players set @a main.stars 0
 
-# the best player gets the round's target ⭐ (1000 in game 1 up to 2000 in game 6, see main:util/get_multiplier),
+# the best player gets the round's target ⭐ (1000 in game 1 up to 2000 in games 6 and 7, see main:util/get_multiplier),
 # everyone else ceil(💎 * target / best)
 # ponytail: only players online at game end are converted and saved. Anyone offline loses this game's ⭐.
 function main:util/get_multiplier

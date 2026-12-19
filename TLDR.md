@@ -6,7 +6,7 @@ The short, human version of [CLAUDE.md](CLAUDE.md). Paths are relative to `MAIN/
 
 - **MAIN** (`main` namespace) runs the whole event. It is the only pack with a `tick.json`.
 - **Minigame packs** (the 9 games in `main:game all`: `tnttag`, `tgttos`, `spleef`, `exact`, `bingo`, `craft`, `mingle`, `qq`, `sg`) only implement the callbacks in `<ns>:on/...`, and set up their intro and outro data in `_load`.
-- The event is a **6-game free-for-all**. Players earn 💎 points individually with `main:api/give_points`.
+- The event is a **7-game free-for-all**. Players earn 💎 points individually with `main:api/give_points`.
 - Every player is also in a **group** for a separate group leaderboard: `group.kth.notdata`, `group.kth.data`, `group.ltu`, `group.lth` or `group.others`. Groups are tags, not vanilla teams, so minigames can use `/team` freely.
 - **All packs are loaded the whole time.** [change_datapack](MAIN/data/main/function/superstate/4/change_datapack.mcfunction) is still an empty TODO.
 
@@ -15,7 +15,7 @@ Two scores drive everything:
 | Score | Meaning |
 |---|---|
 | `?superstate main.state` | Which phase the event is in (0–5, see below) |
-| `?minigame_id main.state` | Round number (1–6) |
+| `?minigame_id main.state` | Round number (1–7) |
 
 **The game list** is `storage main:game all`, set in [_load.mcfunction](MAIN/data/main/function/_load.mcfunction). Each entry is `{id, slot, namespace, gamename, color, name, lore}`. Players vote on the next game in the lobby ([VOTING.md](VOTING.md)). The winner moves from `main:game pool` (not played yet) to the end of `main:game display` (played so far), so the current game is always `display[-1]`. Every call into a minigame goes through it:
 
@@ -106,7 +106,7 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
 - **Time formatting:** put ticks in `#ticks main.temp`, then run `compute default integer main:time/<min|sec|sec_tens|sec_ones|total_sec>`. These round up. For values that round down, use `main:time/exact/...`.
 - **Integer constants:** `#-1 … #200 main.const`.
 - `main:util/reset_gamerules` resets to the event's baseline, not vanilla. `main:util/reset_player` resets a player.
-- **Points:** `function main:api/give_points {points:20,reason:"Survived round"}` as the player. It adds to `main.points`. At `end_game` those 💎 are normalized to ⭐ (best player = 1000 in game 1, rising to 2000 in game 6: [get_multiplier](MAIN/data/main/function/util/get_multiplier.mcfunction)) and saved in `main.points.<ns>` / `main.stars.<ns>`.
+- **Points:** `function main:api/give_points {points:20,reason:"Survived round"}` as the player. It adds to `main.points`. At `end_game` those 💎 are normalized to ⭐ (best player = 1000 in game 1, rising to 2000 in games 6 and 7: [get_multiplier](MAIN/data/main/function/util/get_multiplier.mcfunction)) and saved in `main.points.<ns>` / `main.stars.<ns>`.
 - **Groups:** `@a[tag=group.<name>]`, e.g. `@a[tag=group.kth.data]`. Read them, but don't add or remove the tags.
 - **Group math** ([math/](math/README.md)): `math:combined_score` combines a group's scores with the Kattis formula, and `math:normalize` scales scores so the best player gets a fixed target.
 

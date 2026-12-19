@@ -378,7 +378,7 @@ execute if score @s gamename.alive matches 0 run gamemode spectator @s
 
 ## Ending the Game
 
-This event is a **6-game free-for-all**. Every player competes for themselves
+This event is a **7-game free-for-all**. Every player competes for themselves
 and earns points with `main:api/give_points`, which a minigame calls as the
 player during the game:
 
@@ -492,13 +492,13 @@ MAIN tracks the overall event lifecycle in `?superstate main.state`:
 | `4` | GAME CLOSING — outro/stats sequence |
 | `5` | EVENT END |
 
-The current round (1–6) is stored in `?minigame_id main.state` during superstates 1–4. It is only a round counter: it says nothing about *which* game is running. The event ends after round 6.
+The current round (1–7) is stored in `?minigame_id main.state` during superstates 1–4. It is only a round counter: it says nothing about *which* game is running. The event ends after round 7.
 
 ---
 
 ## Game Voting
 
-Which game is played in each round is decided by a player vote in superstate 1. Each game is played at most once per event, so 6 of the 7 games get played (ids 2 and 6 are locked: barriers in the grid, not in `all`).
+Which game is played in each round is decided by a player vote in superstate 1. Each game is played at most once per event, so all 7 games get played (ids 2 and 6 are locked: barriers in the grid, not in `all`).
 
 - **Storage** (`main:game`):
   - `all`: every game that can be voted for. Rewritten by MAIN's `_load` on every reload.
@@ -549,7 +549,7 @@ their `main.points` and shows them the reason in chat.
 
 `main.points` is reset at the start of every game. In `main:api/end_game`,
 `main:superstate/4/macro_bank_points` normalizes it into `main.stars` (the best
-player gets 1000 ⭐ in game 1, 1125, 1250, 1500, 1750 and 2000 in game 6,
+player gets 1000 ⭐ in game 1, 1125, 1250, 1500, 1750, and 2000 in games 6 and 7,
 from `main:util/get_multiplier`, which the vote tooltips also show) with `math:normalize`, and copies both into
 `main.points.<namespace>` and `main.stars.<namespace>` for good. Only players
 online at that moment are converted. The outro always opens with a "Final scores"

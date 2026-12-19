@@ -34,7 +34,7 @@ scoreboard objectives add main.stars.total dummy {text:"⭐ Total",color:"gold",
 # 
 # ?minigame_id main.state --- which round is it? (for states 1-4 only)
 #   0   = NONE          (state 0 or 5, not that it matters lol)
-#   1-6 = round number. the game itself is main:game display[-1], picked by vote (see main:vote/)
+#   1-7 = round number. the game itself is main:game display[-1], picked by vote (see main:vote/)
 #
 # ?vote_open main.state --- 1 while players can vote for the next game
 #

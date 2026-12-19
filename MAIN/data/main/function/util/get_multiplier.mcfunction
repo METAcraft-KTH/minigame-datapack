@@ -15,3 +15,4 @@ execute if score ?minigame_id main.state matches 3 run data modify storage main:
 execute if score ?minigame_id main.state matches 4 run data modify storage main:temp multiplier set value {round:4,target:1500}
 execute if score ?minigame_id main.state matches 5 run data modify storage main:temp multiplier set value {round:5,target:1750}
 execute if score ?minigame_id main.state matches 6 run data modify storage main:temp multiplier set value {round:6,target:2000}
+execute if score ?minigame_id main.state matches 7 run data modify storage main:temp multiplier set value {round:7,target:2000}
