@@ -27,7 +27,7 @@ effect give @a[tag=!admin] saturation infinite 0 true
 effect give @a[tag=!admin] night_vision infinite 0 true
 
 title @a times 0 25 5
-title @a title ["",{text:"Round ",color:"gold",bold:1b},{score:{name:"?round",objective:"spleef.state"},color:"gold",bold:1b},{text:"/2",color:"gold",bold:1b}]
+title @a title ["",{text:"Round ",color:"gold",bold:1b},{score:{name:"?round",objective:"spleef.state"},color:"gold",bold:1b},{text:"/3",color:"gold",bold:1b}]
 
 scoreboard players set ?phase spleef.state 0
 scoreboard players set ?timer spleef.timer 200

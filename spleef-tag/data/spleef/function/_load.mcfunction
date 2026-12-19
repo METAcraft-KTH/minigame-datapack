@@ -6,7 +6,7 @@
 
 # --- DECLARE GAME VARIABLES ---
 # ?phase: 0 = grace, 1 = play, 2 = break between rounds
-# ?round: 1 or 2
+# ?round: 1, 2 or 3
 # ?mode: 1 = spleef, 2 = bow spleef, 3 = tnt run, 4 = splegg
 # ?start_count: players alive when play started
 scoreboard objectives add spleef.state dummy "game-internal states"
@@ -50,7 +50,7 @@ data modify storage main:intro spleef.howtoplay append value \
         "+5💎 every time someone falls before you",\
         "+50💎 for being the last one standing in a round",\
         "",\
-        "Two rounds are played!",\
+        "Three rounds are played!",\
         "",\
     ]
 
