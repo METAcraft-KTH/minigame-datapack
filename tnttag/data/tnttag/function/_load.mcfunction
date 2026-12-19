@@ -60,7 +60,7 @@ data modify storage main:intro tnttag.howtoplay append value \
     ]
 data modify storage main:intro tnttag.howtoplay append value \
     [\
-        {text:"Holding a diamond block refills your fuse.",color:"aqua"},\
+        {text:"Holding a diamond block slowly refills your fuse.",color:"aqua"},\
         "Punch its holder to steal it!",\
         "",\
         "You respawn after 5 seconds, and the",\

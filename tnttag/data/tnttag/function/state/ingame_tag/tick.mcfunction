@@ -7,9 +7,11 @@
 execute if score ?phase_timer tnttag.timer matches 8400.. run return run function tnttag:state/ingame_tag/exit
 
 # --- FUSES ---
-# TNT burns your fuse, the diamond block refills it (up to 10.00 s)
+# TNT burns your fuse, the diamond block slowly refills it at 1/5 speed (up to 10.00 s)
 scoreboard players remove @a[tag=!admin,gamemode=adventure,team=tnttag.has_tnt] tnttag.fuse 1
-scoreboard players add @a[tag=!admin,gamemode=adventure,team=tnttag.has_diamond] tnttag.fuse 1
+scoreboard players operation #refill tnttag.temp = ?phase_timer tnttag.timer
+scoreboard players operation #refill tnttag.temp %= #5 main.const
+execute if score #refill tnttag.temp matches 0 run scoreboard players add @a[tag=!admin,gamemode=adventure,team=tnttag.has_diamond] tnttag.fuse 1
 scoreboard players operation @a[team=tnttag.has_diamond] tnttag.fuse < #200 main.const
 execute as @a[tag=!admin,gamemode=adventure,team=tnttag.has_tnt,scores={tnttag.fuse=..0}] at @s run function tnttag:state/ingame_tag/explode
 
