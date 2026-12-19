@@ -25,6 +25,7 @@ function main:vote/macro_tally with storage main:game pool[{id:6}]
 function main:vote/macro_tally with storage main:game pool[{id:7}]
 function main:vote/macro_tally with storage main:game pool[{id:8}]
 function main:vote/macro_tally with storage main:game pool[{id:9}]
+execute unless entity @a[scores={main.vote=1..}] run tellraw @a {text:" No votes, picking at random",color:"gray"}
 
 execute store result storage main:temp vote.id int 1 run scoreboard players get #best_id main.temp
 function main:vote/macro_pick with storage main:temp vote

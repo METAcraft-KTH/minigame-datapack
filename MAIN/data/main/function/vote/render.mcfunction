@@ -31,3 +31,7 @@ function main:vote/macro_draw_game with storage main:game pool[{id:6}]
 function main:vote/macro_draw_game with storage main:game pool[{id:7}]
 function main:vote/macro_draw_game with storage main:game pool[{id:8}]
 function main:vote/macro_draw_game with storage main:game pool[{id:9}]
+
+# locked games (not in main:game all, see _load). clicking one fails macro_cast in main:vote/check, so it's no vote.
+item replace entity @s inventory.4 with minecraft:barrier[item_name={text:"???",color:"dark_gray"},lore=[{text:"This game may become playable in a future Super Hexathlon...",color:"gray",italic:true}],custom_data={main_vote_item:1b}]
+item replace entity @s inventory.14 with minecraft:barrier[item_name={text:"???",color:"dark_gray"},lore=[{text:"This game may become playable in a future Super Hexathlon...",color:"gray",italic:true}],custom_data={main_vote_item:1b}]

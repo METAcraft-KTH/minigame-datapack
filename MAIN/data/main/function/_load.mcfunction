@@ -63,9 +63,11 @@ execute unless score ?wins_it main.state matches -2147483648..2147483647 run sco
 #   name, lore  the icon's item name and lore
 #
 #   grid (center 3x3 of the inventory, one row per category):
-#     3 tnttag  |  4 tgttos  |  5 spleef
-#    12 exact   | 13 bingo   | 14 craft
+#     3 tnttag  |  4 locked  |  5 spleef
+#    12 exact   | 13 bingo   | 14 locked
 #    21 mingle  | 22 qq      | 23 sg
+#   ids 2 and 6 (tgttos, craft) are left out of "all" so they can't be voted for or picked.
+#   main:vote/render draws a barrier in their slots instead.
 data modify storage main:game all set value []
 data modify storage main:game all append value {id:1,slot:3,namespace:"tnttag",gamename:"TNT Tag",color:"red",\
     name:{text:"TNT Tag",color:"red"},\
@@ -78,17 +80,6 @@ data modify storage main:game all append value {id:1,slot:3,namespace:"tnttag",g
         {text:"- Survive rounds to earn 💎",color:"gray",italic:false},\
         {text:"- Steal diamond blocks from others for extra 💎",color:"gray",italic:false},\
         {text:"- 18 rounds across 3 arenas",color:"gray",italic:false},\
-    ]}
-data modify storage main:game all append value {id:2,slot:4,namespace:"tgttos",gamename:"TGTTOS",color:"orange",\
-    name:{text:"TGTTOS",color:"gold"},\
-    lore:[\
-        [{text:"Category: ",color:"gray",italic:false},{text:"Movement",color:"white"}],\
-        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
-        "",\
-        {text:"- Race across player builds on the Season 6 SMP",color:"gray",italic:false},\
-        {text:"- Parkour, bridging etc",color:"gray",italic:false},\
-        {text:"- Faster time = more 💎",color:"gray",italic:false},\
-        {text:"- 6 rounds, different builds in each round",color:"gray",italic:false},\
     ]}
 data modify storage main:game all append value {id:3,slot:5,namespace:"spleef",gamename:"Everything Spleef",color:"yellow",\
     name:{text:"Everything Spleef",color:"yellow"},\
@@ -121,17 +112,6 @@ data modify storage main:game all append value {id:5,slot:13,namespace:"bingo",g
         {text:"- Normal survival world, race to collect 25 items",color:"gray",italic:false},\
         {text:"- Faster to obtain an item = more 💎",color:"gray",italic:false},\
         {text:"- Bonus 💎 for every row, column or diagonal completed",color:"gray",italic:false},\
-    ]}
-data modify storage main:game all append value {id:6,slot:14,namespace:"craft",gamename:"First We Mine, Then We Craft",color:"light_blue",\
-    name:{text:"First We Mine, Then We Craft",color:"aqua"},\
-    lore:[\
-        [{text:"Category: ",color:"gray",italic:false},{text:"Game sense",color:"white"}],\
-        [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
-        "",\
-        {text:"- Orders periodically appear on screen",color:"gray",italic:false},\
-        {text:"- More difficult orders are worth more 💎",color:"gray",italic:false},\
-        {text:"- First person to craft and submit the item wins the order's 💎",color:"gray",italic:false},\
-        {text:"- Custom map with regenerating resources",color:"gray",italic:false},\
     ]}
 data modify storage main:game all append value {id:7,slot:21,namespace:"mingle",gamename:"Mandatory Mingle",color:"blue",\
     name:{text:"Mandatory Mingle",color:"blue"},\

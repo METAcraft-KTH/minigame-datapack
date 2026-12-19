@@ -497,7 +497,7 @@ The current round (1–6) is stored in `?minigame_id main.state` during supersta
 
 ## Game Voting
 
-Which game is played in each round is decided by a player vote in superstate 1. Each game is played at most once per event, so 6 of the 9 games get played.
+Which game is played in each round is decided by a player vote in superstate 1. Each game is played at most once per event, so 6 of the 7 games get played (ids 2 and 6 are locked: barriers in the grid, not in `all`).
 
 - **Storage** (`main:game`):
   - `all`: every game that can be voted for. Rewritten by MAIN's `_load` on every reload.
