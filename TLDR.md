@@ -117,4 +117,4 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
 ## Gotchas
 
 - **The group leaderboard isn't wired into MAIN yet.** Until it is, the lobby actionbar and `announce_winner` still show the legacy series (`?wins_data` / `?wins_it`). No FFA game moves that score, so they show 0–0 and end on "DRAW".
-- **`bingo`, `craft` and `sg` have no pack yet**, and `tgttos` is still the team-VS version in `.TEAM_VS_MINIGAMES/`. If a game without a pack wins the vote, its intro has no config and its `on/` calls fail.
+- **`sg` has no pack yet**, and `tgttos` is still the team-VS version in `.TEAM_VS_MINIGAMES/`. If a game without a pack wins the vote, its intro has no config and its `on/` calls fail.

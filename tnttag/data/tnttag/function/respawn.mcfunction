@@ -1,6 +1,6 @@
 # ============================================================
 # tnttag:respawn
-# Called by: tnttag:_tick (10 s after death), on/player/latejoin
+# Called by: tnttag:_tick (5 s after death), on/player/latejoin
 # Executor:  Player to (re)spawn
 #
 # Puts the player back into play at the map center

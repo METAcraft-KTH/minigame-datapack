@@ -1,0 +1,10 @@
+{
+    "criteria": {
+        "changed": {
+            "trigger": "minecraft:changed_dimension"
+        }
+    },
+    "rewards": {
+        "function": "bingo:events/changed_dimension"
+    }
+}

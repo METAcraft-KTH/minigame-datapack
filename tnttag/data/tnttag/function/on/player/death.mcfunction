@@ -13,14 +13,14 @@ execute if entity @s[team=tnttag.has_tnt] run tellraw @a [{text:"☠ ",color:"gr
 execute if entity @s[team=tnttag.has_diamond] run tellraw @a [{text:"☠ ",color:"gray"},{selector:"@s",color:"aqua"}," had a diamond but died anyway!"]
 execute if entity @s[team=] run tellraw @a [{text:"☠ ",color:"gray"},{selector:"@s",color:"white"}," was an unfortunate collateral!"]
 
-# whatever they held re-enters play in 10 seconds (see state/ingame_tag/give_*)
-execute if entity @s[team=tnttag.has_tnt] positioned 10000 100 60000 summon marker run function tnttag:state/ingame_tag/queue {item:"tnt",delay:200}
-execute if entity @s[team=tnttag.has_diamond] positioned 10000 100 60000 summon marker run function tnttag:state/ingame_tag/queue {item:"diamond",delay:200}
+# whatever they held re-enters play in 5 seconds (see state/ingame_tag/give_*)
+execute if entity @s[team=tnttag.has_tnt] positioned 10000 100 60000 summon marker run function tnttag:state/ingame_tag/queue {item:"tnt",delay:100}
+execute if entity @s[team=tnttag.has_diamond] positioned 10000 100 60000 summon marker run function tnttag:state/ingame_tag/queue {item:"diamond",delay:100}
 team leave @s
 
-# spectate (blind) for 10 seconds, then tnttag:_tick calls tnttag:respawn
+# spectate (blind) for 5 seconds, then tnttag:_tick calls tnttag:respawn
 gamemode spectator @s
-scoreboard players set @s tnttag.respawn 200
+scoreboard players set @s tnttag.respawn 100
 
 title @s times 0 60 20
 title @s title {text:"☠",color:"red"}

@@ -5,7 +5,7 @@ scoreboard players add ?phase_timer tnttag.timer 1
 execute if score ?phase tnttag.state matches 0 run function tnttag:state/pregame/tick
 execute if score ?phase tnttag.state matches 1 run function tnttag:state/ingame_tag/tick
 
-# respawn dead players after 10 seconds (blindness is re-applied every tick,
+# respawn dead players after 5 seconds (blindness is re-applied every tick,
 # because the respawn itself can clear effects given in on/player/death)
 spawnpoint @a 10000 100 60000
 effect give @a[scores={tnttag.respawn=1..}] blindness 2 0 true

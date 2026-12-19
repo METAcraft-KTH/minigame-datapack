@@ -51,26 +51,26 @@ data modify storage main:intro tnttag.player_starting_coords set value "10000 10
 data modify storage main:intro tnttag.howtoplay set value []
 data modify storage main:intro tnttag.howtoplay append value \
     [\
-        "Everyone has their own 10-second fuse,",\
+        "Everyone has their own 10-second fuse",\
         "shown under your crosshair.",\
         "",\
         {text:"Holding TNT burns your fuse. Punch someone to pass it on!",color:"red"},\
         "If your fuse hits 0, you explode,",\
-        "taking anyone close by with you.",\
+        "also killing anyone nearby.",\
     ]
 data modify storage main:intro tnttag.howtoplay append value \
     [\
         {text:"Holding a diamond block refills your fuse.",color:"aqua"},\
         "Punch its holder to steal it!",\
         "",\
-        "Blown up? You respawn after 10 seconds.",\
-        "Lost TNT comes back to someone standing still,",\
-        "lost diamond blocks to someone on the move.",\
+        "You respawn after 5 seconds, and the",\
+        "TNT and diamond blocks get assigned to",\
+        "random players.",\
     ]
 data modify storage main:intro tnttag.howtoplay append value \
     [\
         ["",{text:"How to earn ",color:"yellow",bold:1b},"💎"],\
-        "+20💎 for every explosion you survive",\
+        "+20💎 for every explosion you outlive",\
         "+30💎 more if you're holding a diamond block",\
         "",\
         "The game ends after 7 minutes.",\

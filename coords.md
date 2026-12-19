@@ -38,7 +38,7 @@ aren't listed here.
 | TGTTOS | `tgttos` | [.TEAM_VS_MINIGAMES/tgttos/](.TEAM_VS_MINIGAMES/tgttos/) (legacy pack, no FFA version yet) | `20000 88 59945 0 22` | `20025 64 60000 0 0` | x `19970..20030`, y `63..64`, z `59995..60100` |
 | Everything Spleef | `spleef` | [spleef-tag/](spleef-tag/) | `30021 40 49965 0 20` | `30021 31 50021` | 5 clay floors `30000 50000` → `30041 50041` at y 10/15/20/25/30, area `30000 10 50000` → `30047 42 50047` cleared first (`map/place`), spawnpoint `30021 40 50021` |
 | Exactly As Told | `exact` | [exact/](exact/) | `50000 105 49960` | `50000 100 50000` | platform `49993..50007` (y 99–100), area `49981..50019` (y 98–126), `50000 -10 50050` |
-| Bingo Done Quick | `bingo` | — no pack yet | | | |
+| Bingo Done Quick | `bingo` | [bingo/](bingo/) | `850 125 -11965 0 25` | `850 107 -11930` | 7x7 cage `847 106 -11933` → `853 110 -11927` (forceloaded during the game), spawnpoint `850 107 -11930`. Vanilla survival world, not on the grid |
 | First We Mine, Then We Craft | `craft` | [craft/](craft/) | `60000 110 59975 0 25` | `60000 100 60004 180 0` | order villager + interaction entity `60000 100 60000`, spawnpoint `60000 100 60004` |
 | Mandatory Mingle | `mingle` | [mingle/](mingle/) | `40000 74 49970` | `40000 64 50000` | respawn `40000 64 50000` |
 | One in the Quiver | `qq` | [one-in-the-quiver/](one-in-the-quiver/) | `59942 111 49947` | `59937 100 50024` | — |
