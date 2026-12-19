@@ -56,8 +56,8 @@ team modify qq.red color red
 data modify storage main:intro qq.camera_starting_coords set value "59942 111 49947"
 data modify storage main:intro qq.player_starting_coords set value "59937 100 50024"
 data modify storage main:intro qq.howtoplay set value []
-data modify storage main:intro qq.howtoplay append value ["One in the Quiver","Hit players to score points.","","Get one arrow after each kill.","Respawn quickly and rejoin the fight.",""]
-data modify storage main:intro qq.howtoplay append value ["Modes rotate each round:","One in the Quiver -> Quake -> Trident Trick","","Aim for 20 kills in each game mode","for bonus 💎!",""]
+data modify storage main:intro qq.howtoplay append value ["","Hit players to score points","","Get one arrow after each kill and on spawn","","It's pretty simple, you'll figure it out!"]
+data modify storage main:intro qq.howtoplay append value ["Projectiles rotate each round:","Bow -> Hitscan crossbow -> Trident","","Aim for 20 kills in each game mode","for bonus 💎!",""]
 
 # Outro configuration consumed by MAIN
 data modify storage main:outro qq.stats set value []

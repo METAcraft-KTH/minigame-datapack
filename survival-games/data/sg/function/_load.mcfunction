@@ -26,13 +26,13 @@ scoreboard players set #rounds sg.state 3
 # Where players stand inside the spawn box (the glass floor is 1 below).
 # The box is 49x6x49 around this point (sg:box/*), so keep it in open air.
 # player_starting_coords is built from these, so this is the only place to edit.
-data modify storage sg:config box set value {x:40000,y:200,z:50000}
+data modify storage sg:config box set value {x:90000,y:140,z:59900}
 function sg:box/set_start_coords with storage sg:config box
 
 
 # --- INTRO ANIMATION AND TEXT ---
 # ponytail: placeholder camera on a free grid cell, move it when the map is placed
-data modify storage main:intro sg.camera_starting_coords set value "40000 220 49940 0 20"
+data modify storage main:intro sg.camera_starting_coords set value "90000 160 59840 0 20"
 
 data modify storage main:intro sg.howtoplay set value []
 data modify storage main:intro sg.howtoplay append value \

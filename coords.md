@@ -17,10 +17,12 @@ aren't listed here.
 | 10000 | *template default* | TNT Tag |
 | 20000 | UHC Done Quick | TGTTOS |
 | 30000 | Everything Spleef | Turf Wars, *walls (legacy)* |
-| 40000 | Campus Survival Games (spawn box, placeholder) | — |
+| 40000 | — | — |
 | 50000 | Exactly As Told | — |
 | 60000 | One in the Quiver | First We Mine, Then We Craft |
 | 70000 | — | Mandatory Mingle |
+| 80000 | — | — |
+| 90000 | — | Campus Survival Games (spawn box) |
 
 ## MAIN (lobby)
 
@@ -43,7 +45,7 @@ aren't listed here.
 | First We Mine, Then We Craft | `craft` | [craft/](craft/) | `60000 110 59975 0 25` | `60000 100 60004 180 0` | order villager + interaction entity `60000 100 60000`, spawnpoint `60000 100 60004` |
 | Mandatory Mingle | `mingle` | [mingle/](mingle/) | `70000 110 59970` | `70000 100 60000` | death tp and round-start revive tp `70000 100 60000`, control point markers placed by hand |
 | One in the Quiver | `qq` | [one-in-the-quiver/](one-in-the-quiver/) | `59942 111 49947` | `59937 100 50024` | — |
-| Campus Survival Games | `sg` | [survival-games/](survival-games/) | `40000 220 49940 0 20` (placeholder) | `40000 200 50000` (from `sg:config box`) | glass spawn box `39976 199 49976` → `40024 204 50024`, forceloaded during the game. Loot chests are found through `sg.chest` markers placed in the world with `sg:admin/eggs` |
+| Campus Survival Games | `sg` | [survival-games/](survival-games/) | `90000 160 59840 0 20` (placeholder) | `90000 140 59900` (from `sg:config box`) | glass spawn box `89976 139 59876` → `90024 144 59924`, forceloaded during the game. Loot chests are found through `sg.chest` markers placed in the world with `sg:admin/eggs` |
 
 ## Packs not in the vote
 
