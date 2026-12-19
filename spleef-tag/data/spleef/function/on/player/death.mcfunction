@@ -1,36 +1,15 @@
 # ============================================================
 # spleef:on/player/death
 # Called by: main:private/call/death
-# Executor:  Player who died
-# Preconditions: superstate == 3
+# Executor:  Player who died (fell below the bottom floor)
 # ============================================================
 
-# Only award/elimination logic during active rounds.
-execute unless score ?state spleef.game matches 21..23 run return 0
+execute unless entity @s[tag=spleef.alive] run return 0
+tag @s remove spleef.alive
+gamemode spectator @s
+clear @s
 
-# gib points
-gamemode spectator
-tp @s 30024 50 50024
-execute as @a[tag=!admin,gamemode=adventure] run function score:add_points {points:4}
+execute store result score #alive spleef.temp if entity @a[tag=spleef.alive]
+tellraw @a ["",{text:"☠ ",color:"gray"},{selector:"@s",color:"red"}," fell! ",{score:{name:"#alive",objective:"spleef.temp"},color:"yellow"}," players left."]
 
-tellraw @s [{"text":"☠ Round ","color":"red","bold":true},{score:{name:"?round.number",objective:"spleef.game"}}," perished"]
-
-#execute store result score #allplayers spleef.game if entity @a[tag=!admin]
-execute store result score #playersleft spleef.game if entity @a[tag=!admin,gamemode=adventure]
-execute store result score #playersleft_plus1 spleef.game if entity @a[tag=!admin,gamemode=adventure]
-scoreboard players add #playersleft_plus1 spleef.game 1
-tellraw @a ["",{selector:"@s",color:"gold"}," just died. ", {score:{name:"#playersleft",objective:"spleef.game"},color:"gold"}," players remain."]
-#tellraw @s [{"text":"You ranked ","color":"gray"},{score:{name:"#playersleft_plus1",objective:"spleef.game"}},"/",{score:{name:"#allplayers",objective:"spleef.game"}}," this round"]
-execute if score #playersleft_plus1 spleef.game matches 11.. run tellraw @s [{"text":"You came ","color":"gray"},{score:{name:"#playersleft_plus1",objective:"spleef.game"}},"th this round"]
-execute if score #playersleft_plus1 spleef.game matches ..10 run tellraw @s [{"text":"You came ","color":"gray"},{score:{name:"#playersleft_plus1",objective:"spleef.game"}},"th this round (top 10 survivors: bonus points)"]
-
-execute if score #playersleft_plus1 spleef.game matches 1 run function score:add_points {points:100}
-execute if score #playersleft_plus1 spleef.game matches 2 run function score:add_points {points:85}
-execute if score #playersleft_plus1 spleef.game matches 3 run function score:add_points {points:70}
-execute if score #playersleft_plus1 spleef.game matches 4 run function score:add_points {points:55}
-execute if score #playersleft_plus1 spleef.game matches 5 run function score:add_points {points:45}
-execute if score #playersleft_plus1 spleef.game matches 6 run function score:add_points {points:35}
-execute if score #playersleft_plus1 spleef.game matches 7 run function score:add_points {points:25}
-execute if score #playersleft_plus1 spleef.game matches 8 run function score:add_points {points:20}
-execute if score #playersleft_plus1 spleef.game matches 9 run function score:add_points {points:15}
-execute if score #playersleft_plus1 spleef.game matches 10 run function score:add_points {points:10}
+execute as @a[tag=spleef.alive] run function main:api/give_points {points:5,reason:"Outlived a player"}

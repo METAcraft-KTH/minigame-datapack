@@ -97,10 +97,9 @@ data modify storage main:game all append value {id:3,slot:5,namespace:"spleef",g
         [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
         "",\
         {text:"- Swap between different types of spleef mid-round",color:"gray",italic:false},\
-        {text:"- Also various crazy random events",color:"gray",italic:false},\
         {text:"- Round continues until 1 player remains",color:"gray",italic:false},\
         {text:"- Survive longer = more 💎",color:"gray",italic:false},\
-        {text:"- 5 rounds",color:"gray",italic:false},\
+        {text:"- 2 rounds",color:"gray",italic:false},\
     ]}
 data modify storage main:game all append value {id:4,slot:12,namespace:"exact",gamename:"Exactly As Told",color:"lime",\
     name:{text:"Exactly As Told",color:"green"},\
@@ -153,7 +152,7 @@ data modify storage main:game all append value {id:8,slot:22,namespace:"qq",game
         [{text:"Category: ",color:"gray",italic:false},{text:"PVP",color:"white"}],\
         [{text:"Format: ",color:"gray",italic:false},{text:"Solo FFA",color:"white"}],\
         "",\
-        {text:"- Arrows are one-hit kills, get 1 per kill or on respawn",color:"gray",italic:false},\
+        {text:"- One-hit kill arrows, get 1 on kill or respawn",color:"gray",italic:false},\
         {text:"- 3 rounds with different types of projectiles",color:"gray",italic:false},\
         {text:"- Earn 💎 per kill",color:"gray",italic:false},\
         {text:"- Bonus 💎 on reaching 20 kills before round ends",color:"gray",italic:false},\

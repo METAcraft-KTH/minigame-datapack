@@ -1,0 +1,7 @@
+{
+    "pack": {
+        "description": "First We Mine, Then We Craft",
+        "min_format": 94,
+        "max_format": 9999
+    }
+}

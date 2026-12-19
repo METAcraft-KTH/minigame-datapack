@@ -1,14 +1,14 @@
 # ============================================================
 # spleef:on/player/rejoin
 # Called by: main:private/call/rejoin
-# Executor:  Rejoining player
+# Executor:  Player who reconnected (incl. first-time joiners)
 # ============================================================
 
-effect clear @s
-clear @s
-experience set @s 0 levels
-experience set @s 0 points
+# late joiners are handled in on/player/latejoin
+execute unless score @s main.iwashere matches 1 run return 0
 
-tp @s 30024 50 50024
+# still in: the mode may have changed while they were gone
+execute if entity @s[tag=spleef.alive] if score ?phase spleef.state matches 1 run function spleef:mode/give
+execute if entity @s[tag=spleef.alive] run return 0
+
 gamemode spectator @s
-tellraw @s {"text":"Welcome! You joined in the middle of a game. Stick around to play in the next round.\n","color":"gray"}

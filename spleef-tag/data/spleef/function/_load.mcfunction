@@ -2,71 +2,70 @@
 # spleef:_load
 # Called by: minecraft:load
 # Executor:  Server
-#
-# Initializes scoreboards and MAIN intro/outro configuration.
 # ============================================================
 
 # --- DECLARE GAME VARIABLES ---
-scoreboard objectives add spleef.game dummy "game internal state"
-scoreboard objectives add spleef.config dummy "game config"
-scoreboard objectives add spleef.temp dummy "scratch values"
-scoreboard objectives add spleef.Y dummy "player Y"
-scoreboard objectives add spleef.blockmined minecraft.used:golden_pickaxe
-scoreboard objectives add spleef.diamondmined minecraft.mined:diamond_block
-scoreboard objectives add spleef.stats.rounds dummy "rounds survived"
+# ?phase: 0 = grace, 1 = play, 2 = break between rounds
+# ?round: 1 or 2
+# ?mode: 1 = spleef, 2 = bow spleef, 3 = tnt run, 4 = splegg
+# ?start_count: players alive when play started
+scoreboard objectives add spleef.state dummy "game-internal states"
+# ?timer: grace countdown, then ticks into play
+# ?mode_timer: ticks left in the current mode
+scoreboard objectives add spleef.timer dummy "game-internal timers"
+scoreboard objectives add spleef.temp dummy
+# egg trackers: their egg's velocity x1000
+scoreboard objectives add spleef.vx dummy
+scoreboard objectives add spleef.vy dummy
+scoreboard objectives add spleef.vz dummy
 
-# --- CONFIG VALUES ---
-scoreboard players set state.pregame spleef.config 1
-scoreboard players set state.ingame_spleef spleef.config 21
-scoreboard players set state.ingame_run spleef.config 22
-scoreboard players set state.ingame_freeze spleef.config 23
-
-scoreboard players set time.pregame spleef.config 400
-scoreboard players set time.ingame_spleef spleef.config 600
-scoreboard players set time.ingame_run spleef.config 100
-scoreboard players set time.ingame_freeze spleef.config 100
 
 # --- INTRO ANIMATION AND TEXT ---
-data modify storage main:intro spleef.camera_starting_coords set value "30024 32 49960"
-data modify storage main:intro spleef.player_starting_coords set value "30024 50 50024"
+# arena: 5 layers of 42x42 clay at y 10/15/20/25/30, x 30000..30041, z 50000..50041
+data modify storage main:intro spleef.camera_starting_coords set value "30021 40 49965 0 20"
+data modify storage main:intro spleef.player_starting_coords set value "30021 31 50021"
 
 data modify storage main:intro spleef.howtoplay set value []
 data modify storage main:intro spleef.howtoplay append value \
     [\
-        "This game alternates between Spleef and Musical Chairs!",\
+        "Fight to be the last one standing!",\
         "",\
-        "During Spleef, mine blocks to regain hunger.",\
-        "At random, a block will be chosen, and",\
-        "you must quickly find and stand",\
-        "on the right block.",\
+        "Every 10-30 seconds the game switches to another",\
+        "type of spleef. You'll get a warning in chat",\
+        "5 seconds before it happens, but you won't know",\
+        "which one is next until it starts.",\
     ]
 data modify storage main:intro spleef.howtoplay append value \
     [\
-        "If you fall off, you'll only respawn next round.",\
-        "There are 13 rounds in total.",\
+        ["",{text:"Spleef: ",color:"gold"},"mine the floor with your shovel."],\
+        ["",{text:"Bow Spleef: ",color:"aqua"},"arrows break the block they land on."],\
+        ["",{text:"TNT Run: ",color:"red"},"the floor crumbles behind you! Keep running!"],\
+        ["",{text:"Splegg: ",color:"yellow"},"eggs break blocks where they land."],\
         "",\
-        "The rounds will have more and more colors,",\
-        "and less and less time for you to react!",\
-        "",\
+        "You get 5 wind charges only at the start of a round.",\
     ]
 data modify storage main:intro spleef.howtoplay append value \
     [\
-        ["",{text:"How to earn ",color:"yellow",bold:true},"💎",{text:" in this game:",color:"yellow",bold:true}],\
+        ["",{text:"How to earn ",color:"yellow",bold:1b},"💎"],\
+        "+5💎 every time someone falls before you",\
+        "+50💎 for being the last one standing in a round",\
         "",\
-        "+3💎 when someone dies before you",\
-        "+30💎 for surviving a round",\
-        "Extra +100~10💎 for the top 10 players each round",\
-        [" "," "," "," (if N players survive, they all share Nth place)"],\
+        "Two rounds are played!",\
         "",\
     ]
 
+
+# --- STATS VARIABLES ---
+scoreboard objectives add spleef.stats.time dummy
+
+
 # --- OUTRO LEADERBOARD SLIDES ---
-data remove storage main:outro spleef.stats
+data modify storage main:outro spleef.stats set value []
 data modify storage main:outro spleef.stats append value { \
-    objective: "spleef.stats.rounds",\
-    name: "Most rounds survived:",\
+    objective: "spleef.stats.time",\
+    name: "Longest survival:",\
     sortby: ">",\
     prefix: "",\
-    suffix: " rounds",\
-    numberformat: 0,\
+    suffix: "",\
+    numberformat: 3,\
 }

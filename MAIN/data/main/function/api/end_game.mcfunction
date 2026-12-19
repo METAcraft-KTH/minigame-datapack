@@ -17,7 +17,7 @@ spawnpoint @a[tag=!admin] 0 64 50000
 setworldspawn 0 64 50000
 
 title @a times 0 60 40
-title @a title {text:"GAME!",color:"red",bold:true}
+title @a title {text:"GGWP!",color:"red",bold:true}
 title @a subtitle ""
 execute as @a at @s run playsound entity.ender_dragon.growl master @s ~ ~ ~ 1
 
