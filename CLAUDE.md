@@ -197,6 +197,7 @@ scoreboard objectives add gamename.stats.laptime dummy
 #       1 = ticks → ss.dd (seconds with decimals)
 #       2 = ticks → mm:ss (without decimals, rounded down)
 #       3 = ticks → mm:ss.dd (with decimals)
+#       (4 is reserved for MAIN's own "Final scores" slide)
 # Clear the list first, so /reload doesn't add duplicate slides.
 data modify storage main:outro gamename.stats set value []
 data modify storage main:outro gamename.stats append value { \
@@ -547,10 +548,10 @@ their `main.points` and shows them the reason in chat.
 
 `main.points` is reset at the start of every game. In `main:api/end_game`,
 `main:superstate/4/macro_bank_points` normalizes it into `main.stars` (the best
-player gets 100 ★) with `math:normalize`, and copies both into
+player gets 1000 ★) with `math:normalize`, and copies both into
 `main.points.<namespace>` and `main.stars.<namespace>` for good. Only players
-online at that moment are converted. Each player sees their 💎 and ★ at outro
-tick 402. Minigames should not write to any of these objectives.
+online at that moment are converted. The outro always opens with a "Final scores"
+slide (`numberformat` 4, 💎 → ★) before the game's own slides. Minigames should not write to any of these objectives.
 
 ---
 

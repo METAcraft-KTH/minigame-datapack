@@ -20,6 +20,8 @@ $scoreboard players operation #best main.temp $(sortby) @a[scores={main.temp.ran
 # --- GIVE THIS ROW TO ONE PLAYER WITH THAT SCORE ---
 execute as @a[scores={main.temp.rank=0}] if score @s main.temp.stat = #best main.temp run tag @s add main.outro.best
 scoreboard players operation @a[tag=main.outro.best,limit=1] main.temp.rank = #row main.temp
+#   their 💎, for numberformat 4
+execute as @a[tag=main.outro.best] if score @s main.temp.rank = #row main.temp run scoreboard players operation #points main.temp = @s main.points
 tag @a remove main.outro.best
 
 # --- PLACE ---

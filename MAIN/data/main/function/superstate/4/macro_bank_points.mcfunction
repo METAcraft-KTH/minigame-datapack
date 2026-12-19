@@ -13,9 +13,9 @@
 scoreboard players add @a main.points 0
 scoreboard players set @a main.stars 0
 
-# the best player gets 100 ★, everyone else ceil(💎 * 100 / best)
+# the best player gets 1000 ★, everyone else ceil(💎 * 1000 / best)
 # ponytail: only players online at game end are converted and saved. Anyone offline loses this game's ★.
-function math:normalize {selector:"@a",objective:"main.points",output:"main.stars",target:100}
+function math:normalize {selector:"@a",objective:"main.points",output:"main.stars",target:1000}
 
 $scoreboard objectives add main.points.$(namespace) dummy
 $scoreboard objectives add main.stars.$(namespace) dummy
