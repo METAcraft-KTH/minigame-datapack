@@ -1,0 +1,23 @@
+{
+    "criteria": {
+        "kill": {
+            "trigger": "minecraft:entity_killed_player",
+            "conditions": {
+                "entity": {
+                    "type": "minecraft:player"
+                },
+                "killing_blow": {
+                    "tags": [
+                        {
+                            "id": "#minecraft:is_projectile",
+                            "expected": true
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "qq:events/killed_by_projectile"
+    }
+}
