@@ -8,17 +8,19 @@
 # 
 # ============================================================
 
-tag @a remove tnttag.was_tnt
-tag @a remove tnttag.was_diamond
-execute if entity @s[team=tnttag.has_tnt] run tag @s add tnttag.was_tnt
-execute if entity @s[team=tnttag.has_diamond] run tag @s add tnttag.was_diamond
+# messages
+execute if entity @s[team=tnttag.has_tnt] run tellraw @a [{text:"☠ ",color:"gray"},{selector:"@s",color:"red"}," blew up!"]
+execute if entity @s[team=tnttag.has_diamond] run tellraw @a [{text:"☠ ",color:"gray"},{selector:"@s",color:"aqua"}," had a diamond but died anyway!"]
+execute if entity @s[team=] run tellraw @a [{text:"☠ ",color:"gray"},{selector:"@s",color:"white"}," was an unfortunate collateral!"]
+
+# whatever they held re-enters play in 10 seconds (see state/ingame_tag/give_*)
+execute if entity @s[team=tnttag.has_tnt] positioned 10000 100 60000 summon marker run function tnttag:state/ingame_tag/queue {item:"tnt",delay:200}
+execute if entity @s[team=tnttag.has_diamond] positioned 10000 100 60000 summon marker run function tnttag:state/ingame_tag/queue {item:"diamond",delay:200}
 team leave @s
 
-execute if entity @s[tag=tnttag.not_evacuated] run tellraw @a [{text:"☠ ",color:"gray"},{selector:"@s",color:"green"}," did not evacuate in time!"]
-
-execute if entity @s[tag=!tnttag.not_evacuated,tag=tnttag.was_tnt] run tellraw @a [{text:"☠ ",color:"gray"},{selector:"@s",color:"red"}," failed to give away the TNT!"]
-execute if entity @s[tag=!tnttag.not_evacuated,tag=tnttag.was_diamond] run tellraw @a [{text:"☠ ",color:"gray"},{selector:"@s",color:"aqua"}," had a diamond but died anyway!"]
-execute if entity @s[tag=!tnttag.not_evacuated,tag=!tnttag.was_tnt,tag=!tnttag.was_diamond] run tellraw @a [{text:"☠ ",color:"gray"},{selector:"@s",color:"white"}," was an unfortunate collateral!"]
+# spectate (blind) for 10 seconds, then tnttag:_tick calls tnttag:respawn
+gamemode spectator @s
+scoreboard players set @s tnttag.respawn 200
 
 title @s times 0 60 20
 title @s title {text:"☠",color:"red"}
@@ -36,9 +38,3 @@ execute if score ? tnttag.temp matches 7 run title @s subtitle "Who do you think
 execute if score ? tnttag.temp matches 8 run title @s subtitle "That was lame. Get outta there."
 execute if score ? tnttag.temp matches 9 run title @s subtitle "Chat, don't clip that!"
 execute if score ? tnttag.temp matches 10 run title @s subtitle "Nobody saw that, right?"
-
-tag @s add tnttag.died
-tag @s remove tnttag.not_evacuated
-
-#gamemode spectator @s
-#tellraw @s {"text":"You died. You will respawn for the next round.","color":"red"}

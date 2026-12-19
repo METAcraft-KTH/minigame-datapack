@@ -14,16 +14,12 @@ aren't listed here.
 | X \ Z | 50000 | 60000 |
 |---|---|---|
 | 0 | MAIN lobby | — |
-| 10000 | *template default* | — |
-| 20000 | UHC Done Quick | TNT Tag, TGTTOS ⚠️ |
+| 10000 | *template default* | TNT Tag |
+| 20000 | UHC Done Quick | TGTTOS |
 | 30000 | Everything Spleef | Turf Wars, *walls (legacy)* |
 | 40000 | Mandatory Mingle | — |
 | 50000 | Exactly As Told | — |
 | 60000 | One in the Quiver | — |
-
-⚠️ TNT Tag and TGTTOS share the X/Z footprint around `19960..20030 / 59990..60100`.
-TNT Tag stays at y ≤ 37 and TGTTOS at y ≈ 63, so they may be stacked. Check
-in the world before you build there.
 
 ## MAIN (lobby)
 
@@ -38,7 +34,7 @@ in the world before you build there.
 
 | Game | Namespace | Pack | Camera | Player start | Other coords used |
 |---|---|---|---|---|---|
-| TNT Tag | `tnttag` | [tnttag/](tnttag/) | `19958 26 60073` | `19958 26 60073` | x `19956..19986`, y `-33..37`, z `59577..60073` (several levels stacked downwards) |
+| TNT Tag | `tnttag` | [tnttag/](tnttag/) | `9912 86 60023 -90 0` (moves east) | `10000 100 60000` | spawnpoint, respawn and item markers `10000 100 60000` |
 | TGTTOS | `tgttos` | [.TEAM_VS_MINIGAMES/tgttos/](.TEAM_VS_MINIGAMES/tgttos/) (legacy pack, no FFA version yet) | `20000 88 59945 0 22` | `20025 64 60000 0 0` | x `19970..20030`, y `63..64`, z `59995..60100` |
 | Everything Spleef | `spleef` | [spleef-tag/](spleef-tag/) | `30024 32 49960` | `30024 50 50024` | arena `30000 10 50000` → `30047 42 50047` (placed and destroyed by `utility/map/`) |
 | Exactly As Told | `exact` | [exact/](exact/) | `50000 105 49960` | `50000 100 50000` | platform `49993..50007` (y 99–100), area `49981..50019` (y 98–126), `50000 -10 50050` |

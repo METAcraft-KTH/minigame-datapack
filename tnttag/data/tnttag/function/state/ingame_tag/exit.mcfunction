@@ -1,9 +1,13 @@
 # ============================================================
-# tnttag:state/ingame_task/exit
-# Transition from ingame_task to ingame_wait
+# tnttag:state/ingame_tag/exit
+# Called by: state/ingame_tag/tick, after 7 minutes
+# Cleans up and hands control back to MAIN.
 # ============================================================
 
-scoreboard players set ?phase tnttag.state 2
-scoreboard players set ?phase_timer tnttag.timer 0
+bossbar set tnttag:white visible false
+title @a clear
+kill @e[type=marker,tag=tnttag.pending]
+scoreboard players reset * tnttag.respawn
+effect clear @a blindness
 
-function tnttag:state/ingame_wait/enter
+function main:api/end_game

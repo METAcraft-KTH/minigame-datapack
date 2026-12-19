@@ -9,5 +9,6 @@
 # 
 # ============================================================
 
-#gamemode spectator @s
-#tellraw @s {"text":"A match is already in progress. You are spectating until the next minigame.","color":"yellow"}
+# not an elimination game: drop them into the arena with a full fuse
+function tnttag:respawn
+tellraw @s {text:"TNT Tag is in progress! Pass on the TNT before your fuse runs out.",color:"yellow"}

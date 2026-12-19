@@ -2,17 +2,20 @@
 scoreboard objectives add tnttag.state dummy "game-internal states"
 scoreboard objectives add tnttag.timer dummy "game-internal timer"
 scoreboard objectives add tnttag.temp dummy
+# personal fuse, in ticks (200 = 10.00 s)
+scoreboard objectives add tnttag.fuse dummy
+# ticks left until a dead player respawns / a lost TNT or diamond block re-enters play (on its marker)
+scoreboard objectives add tnttag.respawn dummy
+# how much each player has moved lately (cm, decays by 1/5 every second)
+scoreboard objectives add tnttag.moved dummy
+scoreboard objectives add tnttag.walk minecraft.custom:minecraft.walk_one_cm
+scoreboard objectives add tnttag.sprint minecraft.custom:minecraft.sprint_one_cm
+scoreboard objectives add tnttag.jump minecraft.custom:minecraft.jump
 
 
 # --- Bossbar ---
 bossbar add tnttag:white ""
 bossbar set tnttag:white visible false
-bossbar add tnttag:red ""
-bossbar set tnttag:red color red
-bossbar set tnttag:red visible false
-bossbar add tnttag:blue ""
-bossbar set tnttag:blue color blue
-bossbar set tnttag:blue visible false
 
 # --- Teams ---
 team add tnttag.has_tnt
@@ -32,14 +35,14 @@ team modify tnttag.has_diamond prefix [{text:"[$] ",color:"white"}]
 # --- INTRO ANIMATION AND TEXT ---
 
 #   this dictates where to summon the camera entity that all players will spectate from.
-#       because i'm lazy, the entity is hardcoded to
-#       always look due south and move forward at 0.2 blocks per second.
-data modify storage main:intro tnttag.camera_starting_coords set value "19958 26 60073"
+#       the entity moves forward horizontally in the direction of its yaw
+#       (yaw -90 = east) at 1 block per second.
+data modify storage main:intro tnttag.camera_starting_coords set value "9912 86 60023 -90 0"
 
 #   this dictates where to teleport all players after the intro ends.
 #   this is used by main:superstate/2/go_to_state_3.
 #   THIS CAN HAVE YAW/PITCH!
-data modify storage main:intro tnttag.player_starting_coords set value "19958 26 60073"
+data modify storage main:intro tnttag.player_starting_coords set value "10000 100 60000"
 
 #   this sets the how-to-play messages to display in chat.
 #       these are displayed in 10 second intervals, because that's how long
@@ -48,28 +51,28 @@ data modify storage main:intro tnttag.player_starting_coords set value "19958 26
 data modify storage main:intro tnttag.howtoplay set value []
 data modify storage main:intro tnttag.howtoplay append value \
     [\
-        "At the start of each round, some players will",\
-        "receive TNT that they must give away.",\
+        "Everyone has their own 10-second fuse,",\
+        "shown under your crosshair.",\
         "",\
-        "When the round ends, all TNT will explode,",\
-        "killing anyone who is still holding them!",\
-        "",\
+        {text:"Holding TNT burns your fuse. Punch someone to pass it on!",color:"red"},\
+        "If your fuse hits 0, you explode,",\
+        "taking anyone close by with you.",\
     ]
 data modify storage main:intro tnttag.howtoplay append value \
     [\
-        "Every 5 rounds, you must also evacuate to a new arena.",\
-        "Follow the red beacon for where to go!",\
+        {text:"Holding a diamond block refills your fuse.",color:"aqua"},\
+        "Punch its holder to steal it!",\
         "",\
-        "Diamond blocks give extra 💎 on round end.",\
-        "Punch those players to steal the block from them!",\
-        "",\
+        "Blown up? You respawn after 10 seconds.",\
+        "Lost TNT comes back to someone standing still,",\
+        "lost diamond blocks to someone on the move.",\
     ]
 data modify storage main:intro tnttag.howtoplay append value \
     [\
         ["",{text:"How to earn ",color:"yellow",bold:1b},"💎"],\
-        "+20💎 per round survived",\
-        "+50💎 if you were holding a diamond block",\
-        "+30💎 per successful evacuation",\
+        "+20💎 for every explosion you survive",\
+        "+30💎 more if you're holding a diamond block",\
         "",\
-        "For each new arena, 1.5x for above categories",\
+        "The game ends after 7 minutes.",\
+        "",\
     ]

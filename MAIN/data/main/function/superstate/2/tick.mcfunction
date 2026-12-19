@@ -16,12 +16,12 @@ execute if score ?supertimer main.time matches 5 run function main:superstate/2/
 # --- FORCE EVERYONE TO WATCH CUTSCENE ---
 execute as @a[gamemode=!spectator] run gamemode spectator @s
 execute as @a[gamemode=spectator] unless entity @n[type=block_display,tag=main.camera,distance=...15] run spectate @n[type=block_display,tag=main.camera] @s
-#   slowly slowly tp camera forward
+#   slowly slowly tp camera forward, horizontally in the direction it faces (yaw from camera_starting_coords, default south)
 #       because the game refuses to update the client if you have high ping and are constantly tp'd,
 #       we'll tp 0.5s at a time, and the entity has teleport_duration:12 to compensate.
 scoreboard players operation ?every10ticks main.time = ?supertimer main.time
 scoreboard players operation ?every10ticks main.time %= #10 main.const
-execute if score ?every10ticks main.time matches 0 as @n[type=block_display,tag=main.camera] at @s run tp @s ~ ~ ~.5
+execute if score ?every10ticks main.time matches 0 as @n[type=block_display,tag=main.camera] at @s rotated ~ 0 run tp @s ^ ^ ^.5
 
 
 # --- DO STUFF BASED ON TIMERS ---

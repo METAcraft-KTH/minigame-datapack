@@ -1,27 +1,35 @@
 # ============================================================
-# tnttag:state/ingame_task/tick
-# Called every tick during tag phase
-# (20 seconds = 400 ticks)
+# tnttag:state/ingame_tag/tick
+# Called every tick during the 7-minute game (8400 ticks)
 # ============================================================
 
-bossbar set tnttag:white visible true
-bossbar set tnttag:red visible true
-bossbar set tnttag:blue visible true
-bossbar set tnttag:white players @a[tag=!admin,team=]
-bossbar set tnttag:red players @a[tag=!admin,team=tnttag.has_tnt]
-bossbar set tnttag:blue players @a[tag=!admin,team=tnttag.has_diamond]
-execute store result bossbar tnttag:white value run scoreboard players get ?phase_timer tnttag.timer
-execute store result bossbar tnttag:red value run scoreboard players get ?phase_timer tnttag.timer
-execute store result bossbar tnttag:blue value run scoreboard players get ?phase_timer tnttag.timer
+# game over after 7 minutes
+execute if score ?phase_timer tnttag.timer matches 8400.. run return run function tnttag:state/ingame_tag/exit
 
-# set spawnpoint
-execute if score ?round tnttag.state matches 1..4 run spawnpoint @a 19958 24 60071
-execute if score ?round tnttag.state matches 5..9 run spawnpoint @a 19959 -2 59912
-execute if score ?round tnttag.state matches 10..14 run spawnpoint @a 19986 8 59736
-execute if score ?round tnttag.state matches 15.. run spawnpoint @a 19986 -33 59577
+# --- FUSES ---
+# TNT burns your fuse, the diamond block refills it (up to 10.00 s)
+scoreboard players remove @a[tag=!admin,gamemode=adventure,team=tnttag.has_tnt] tnttag.fuse 1
+scoreboard players add @a[tag=!admin,gamemode=adventure,team=tnttag.has_diamond] tnttag.fuse 1
+scoreboard players operation @a[team=tnttag.has_diamond] tnttag.fuse < #200 main.const
+execute as @a[tag=!admin,gamemode=adventure,team=tnttag.has_tnt,scores={tnttag.fuse=..0}] at @s run function tnttag:state/ingame_tag/explode
 
-# if its an evacuation round, remove the tag once evacuated
-execute as @a[tag=tnttag.not_evacuated] at @s if entity @n[type=marker,tag=tnttag.escaped,distance=..2] run function tnttag:state/ingame_tag/escaped
+# --- LOST ITEMS RE-ENTER PLAY, PAYOUTS ---
+# runs before tnttag:_tick respawns players, so whoever lost the item
+# can't get it straight back on the tick they respawn
+scoreboard players remove @e[type=marker,tag=tnttag.pending] tnttag.respawn 1
+execute as @e[type=marker,tag=tnttag.pending_tnt,scores={tnttag.respawn=..0}] run function tnttag:state/ingame_tag/give_tnt
+execute as @e[type=marker,tag=tnttag.pending_diamond,scores={tnttag.respawn=..0}] run function tnttag:state/ingame_tag/give_diamond
+# explosion payouts (queued by explode)
+execute as @e[type=marker,tag=tnttag.pending_payout,scores={tnttag.respawn=..0}] run function tnttag:state/ingame_tag/payout
 
-# Check if task duration (400 ticks) has passed
-execute if score ?phase_timer tnttag.timer >= ?tag_duration tnttag.state run function tnttag:state/ingame_tag/exit
+# --- HUD ---
+execute as @a[tag=!admin,gamemode=adventure] run function tnttag:state/ingame_tag/hud
+
+scoreboard players set #ticks main.temp 8400
+scoreboard players operation #ticks main.temp -= ?phase_timer tnttag.timer
+execute store result bossbar tnttag:white value run scoreboard players get #ticks main.temp
+execute store result score #min tnttag.temp run compute default integer main:time/min
+execute store result score #sec_tens tnttag.temp run compute default integer main:time/sec_tens
+execute store result score #sec_ones tnttag.temp run compute default integer main:time/sec_ones
+bossbar set tnttag:white players @a
+bossbar set tnttag:white name ["Time left: ",{score:{name:"#min",objective:"tnttag.temp"}},":",{score:{name:"#sec_tens",objective:"tnttag.temp"}},{score:{name:"#sec_ones",objective:"tnttag.temp"}}]

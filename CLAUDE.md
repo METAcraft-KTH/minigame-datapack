@@ -138,7 +138,7 @@ scoreboard objectives add gamename.timer dummy "game-internal timers"
 # --- INTRO ANIMATION AND TEXT ---
 
 # Where to summon the camera entity for the intro cutscene.
-# The entity always looks due south and moves forward at 1 block per second (0.5 blocks every 10 ticks).
+# The entity looks due south unless a yaw is given, and moves forward horizontally in the direction it faces at 1 block per second (0.5 blocks every 10 ticks).
 # CAN include yaw/pitch after the coordinates.
 data modify storage main:intro gamename.camera_starting_coords set value "10000 100 50000"
 
