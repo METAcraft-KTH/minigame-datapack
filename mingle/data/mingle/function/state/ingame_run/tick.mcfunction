@@ -39,8 +39,10 @@ execute as @a[tag=!admin,gamemode=!spectator,tag=mingle.in_cp,tag=mingle.player.
 # show glowing
 effect give @a[tag=!admin,gamemode=!spectator,tag=!mingle.in_cp] glowing 2 0 true
 
-# cp show radius and delete blocks
-execute as @e[type=minecraft:block_display,tag=mingle.cp] at @s run function mingle:state/ingame_run/cp_particles
+# keep every marker's column clear of wool up to build limit (beacon beam path)
+execute at @e[type=minecraft:marker,tag=mingle.cp] run fill ~ ~ ~ ~ 319 ~ minecraft:air replace #minecraft:wool
+# outline enabled capture boxes
+execute at @e[type=minecraft:marker,tag=mingle.cp,tag=!mingle.cp.disabled] run function mingle:state/ingame_run/cp_particles
 
 # see win streak
 execute as @a[tag=!admin] run title @s actionbar ["Round ",{"score":{"name":"?round","objective":"mingle.state"},color:"light_purple"}," | Form groups of ",{"score":{"name":"?target_group","objective":"mingle.state"},color:"aqua"}," | Current mingle streak: ",{score:{name:"@s",objective:"mingle.streak"},color:"gold"}]

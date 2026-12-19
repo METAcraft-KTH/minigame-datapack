@@ -16,9 +16,16 @@ tag @a remove mingle.player.correct
 tag @a remove mingle.winner
 tag @a remove mingle.loser
 
-tag @e[type=block_display,tag=mingle.cp] remove mingle.cp.disabled
+# enable 8-15 random control points
+execute store result storage mingle:tmp n int 1 run random value 8..15
+function mingle:cp/enable_random with storage mingle:tmp
 
-execute as @a[tag=!admin,gamemode=!spectator] run gamemode adventure
+# revive dead (and rejoined spectating) players at the map center, full health
+tp @a[tag=!admin,gamemode=spectator] 70000 100 60000
+tag @a remove mingle.dead
+gamemode adventure @a[tag=!admin]
+# ponytail: natural regen is off in the baseline, so heal once per round instead
+effect give @a[tag=!admin] minecraft:instant_health 1 4 true
 
 effect give @a[tag=!admin] speed 2 1 true
 

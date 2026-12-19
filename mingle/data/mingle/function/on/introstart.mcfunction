@@ -6,5 +6,5 @@
 # Runs once when the intro starts.
 # ============================================================
 
-# Keep control points enabled for round 1.
-tag @e[type=block_display,tag=mingle.cp] remove mingle.cp.disabled
+# All control points start disabled; rounds enable a random subset.
+function mingle:cp/disable_all

@@ -30,11 +30,10 @@ scoreboard players set phase.ingame_wait mingle.temp 2
 scoreboard players set time.pregame mingle.temp 400
 scoreboard players set time.ingame_run mingle.temp 600
 scoreboard players set time.ingame_wait mingle.temp 200
-scoreboard players set cp.radius mingle.temp 4
 
 # --- INTRO ANIMATION AND TEXT ---
-data modify storage main:intro mingle.camera_starting_coords set value "40000 74 49970"
-data modify storage main:intro mingle.player_starting_coords set value "40000 64 50000"
+data modify storage main:intro mingle.camera_starting_coords set value "70000 110 59970"
+data modify storage main:intro mingle.player_starting_coords set value "70000 100 60000"
 
 data modify storage main:intro mingle.howtoplay set value []
 data modify storage main:intro mingle.howtoplay append value \
@@ -44,7 +43,7 @@ data modify storage main:intro mingle.howtoplay append value \
         "group with exactly that number of people",\
         "when the round ends.",\
         "",\
-        "If you fall into the void, you'll TP to the map center.",\
+        "Watch out: other players can kill you with swords!",\
     ]
 data modify storage main:intro mingle.howtoplay append value \
     [\
@@ -53,14 +52,15 @@ data modify storage main:intro mingle.howtoplay append value \
         ["",{text:"Yellow",color:"yellow",bold:true}," = need more players"],\
         ["",{text:"Green",color:"green",bold:true}," = exactly the right group size"],\
         ["",{text:"Red",color:"red",bold:true}," = too many players"],\
+        "",\
     ]
 data modify storage main:intro mingle.howtoplay append value \
     [\
         ["",{text:"How to earn ",color:"yellow",bold:true},"💎",{text:" in this game:",color:"yellow",bold:true}],\
         "",\
-        "+40💎 per round won",\
+        "+45💎 per round won",\
         "Extra +10💎 for each consecutive win",\
-        "",\
+        "+5💎 if you die (you spectate until the next round)",\
         "You do not earn extra 💎 for having fewer winners!",\
     ]
 

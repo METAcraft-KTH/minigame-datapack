@@ -22,7 +22,7 @@ tag @a remove mingle.player.correct
 tag @a remove mingle.winner
 tag @a remove mingle.loser
 
-tag @e[type=block_display,tag=mingle.cp] remove mingle.cp.disabled
+tag @a remove mingle.dead
 
 execute as @a[tag=!admin] run gamemode adventure
 

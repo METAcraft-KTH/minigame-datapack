@@ -14,3 +14,4 @@ execute if score ? mingle.temp matches 10 run item replace entity @s weapon.offh
 execute if score ? mingle.temp matches 11 run item replace entity @s weapon.offhand with green_wool[can_place_on={}]
 
 item replace entity @s weapon.mainhand with shears[can_break={},unbreakable={},enchantments={efficiency:3}]
+give @s minecraft:wooden_sword[unbreakable={}]

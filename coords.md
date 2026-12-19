@@ -17,9 +17,10 @@ aren't listed here.
 | 10000 | *template default* | TNT Tag |
 | 20000 | UHC Done Quick | TGTTOS |
 | 30000 | Everything Spleef | Turf Wars, *walls (legacy)* |
-| 40000 | Mandatory Mingle | — |
+| 40000 | — | — |
 | 50000 | Exactly As Told | — |
 | 60000 | One in the Quiver | First We Mine, Then We Craft |
+| 70000 | — | Mandatory Mingle |
 
 ## MAIN (lobby)
 
@@ -40,7 +41,7 @@ aren't listed here.
 | Exactly As Told | `exact` | [exact/](exact/) | `50000 105 49960` | `50000 100 50000` | platform `49993..50007` (y 99–100), area `49981..50019` (y 98–126), `50000 -10 50050` |
 | Bingo Done Quick | `bingo` | [bingo/](bingo/) | `850 125 -11965 0 25` | `850 107 -11930` | 7x7 cage `847 106 -11933` → `853 110 -11927` (forceloaded during the game), spawnpoint `850 107 -11930`. Vanilla survival world, not on the grid |
 | First We Mine, Then We Craft | `craft` | [craft/](craft/) | `60000 110 59975 0 25` | `60000 100 60004 180 0` | order villager + interaction entity `60000 100 60000`, spawnpoint `60000 100 60004` |
-| Mandatory Mingle | `mingle` | [mingle/](mingle/) | `40000 74 49970` | `40000 64 50000` | respawn `40000 64 50000` |
+| Mandatory Mingle | `mingle` | [mingle/](mingle/) | `70000 110 59970` | `70000 100 60000` | death tp and round-start revive tp `70000 100 60000`, control point markers placed by hand |
 | One in the Quiver | `qq` | [one-in-the-quiver/](one-in-the-quiver/) | `59942 111 49947` | `59937 100 50024` | — |
 | Campus Survival Games | `sg` | — no pack yet | | | |
 

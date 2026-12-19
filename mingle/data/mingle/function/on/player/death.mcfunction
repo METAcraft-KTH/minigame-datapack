@@ -2,13 +2,12 @@
 # mingle:on/player/death
 # Called by: main:private/call/death
 # Executor:  Player who died
+#
+# Dead players spectate until the next round starts
+# (mingle:state/ingame_run/enter revives them).
 # ============================================================
 
-tp @s 40000 64 50000
-gamemode adventure @s
-
-#gamemode spectator @s
-#tag @s remove mingle.in_cp
-#tag @s remove mingle.player.correct
-#tag @s add mingle.loser
-#tellraw @s {"text":"You died and are out for this minigame.","color":"red"}
+tag @s add mingle.dead
+gamemode spectator @s
+tp @s 70000 100 60000
+function main:api/give_points {points:5,reason:"Consolation prize"}

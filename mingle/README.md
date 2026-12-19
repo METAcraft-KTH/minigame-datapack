@@ -12,30 +12,35 @@ The game loops `ingame_run -> ingame_wait` until round 15 resolves, then calls `
 
 ## Core Mechanic
 
-At the start of each `ingame_run` round, the game rolls a target group size from 4 to 15.
-Players must stand near active control points with exact group size.
+At the start of each `ingame_run` round, the game rolls a target group size and
+enables 8 to 15 random control points. Players must stand in an enabled control
+point with exactly the target group size when the round ends.
 
-Control points are marker entities with:
+Control points are `marker` entities tagged `mingle.cp`. A disabled one is also
+tagged `mingle.cp.disabled`.
 
-- `type=marker`
-- `tag=mingle.cp`
-- not tagged `mingle.cp.disabled`
+- **Enabled:** the block under the marker is a beacon.
+- **Disabled:** the block under the marker is bedrock (no beam).
+- Every control point is disabled at intro start and at round end
+  (`mingle:cp/disable_all`). Round start enables a random subset
+  (`mingle:cp/enable_random`).
 
-Players in range of any active control point get `mingle.in_cp`.
-Players in range of a control point whose local count equals the target group size get `mingle.player.correct`.
+The capture area is the 7x5x7 box (5 tall) whose bottom center is the marker, outlined
+with particles while it's enabled. A player counts as inside if their hitbox
+overlaps the box. Wool is removed from the 1-block column above each marker, up
+to build limit, so the beacon beam stays visible.
 
-At `ingame_wait` start:
-
-- players with `mingle.player.correct` become `mingle.winner`
-- players without `mingle.player.correct` become `mingle.loser`
-- all control points are tagged `mingle.cp.disabled`
+Players get wool, shears and a wooden sword each round. A player who dies is a
+spectator until the next round starts, and gets +5💎. Round start revives
+everyone at the map center with full health.
 
 ## Required Map Setup
 
-Place control-point markers in the arena before game start:
+Put a beacon pyramid under each control point. Stand on top of the block that
+should become the beacon/bedrock and run:
 
 ```mcfunction
-summon marker <x> <y> <z> {Tags:["mingle.cp"]}
+execute align xyz positioned ~0.5 ~ ~0.5 run summon minecraft:marker ~ ~ ~ {Tags:["mingle.cp","mingle.cp.disabled"]}
 ```
 
-The implementation currently checks players within 4 blocks of each control point.
+The beacon needs open sky above it, so don't put the marker under a roof.
