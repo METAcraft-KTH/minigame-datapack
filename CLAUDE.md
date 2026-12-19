@@ -450,8 +450,8 @@ MAIN manages several scoreboard objectives that you may **read** but should not 
 | `main.team` | Each player's group, `1`–`5` (see [Groups](#groups)). Locked in once a player is online when superstate 2 starts |
 | `main.team_pick` | Trigger used by the lobby group selection dialog (managed internally by MAIN) |
 | `main.used_cos` | Carrot on a stick right-clicks, reset every tick (managed internally by MAIN) |
-| `main.points` / `main.stars` | 💎 earned in the ongoing game, and the ★ they became at game end (see [`main:api/give_points`](#mainapigive_points)) |
-| `main.points.<ns>` / `main.stars.<ns>` | 💎 and ★ each player got from the game with namespace `<ns>`, kept for the whole event |
+| `main.points` / `main.stars` | 💎 earned in the ongoing game, and the ⭐ they became at game end (see [`main:api/give_points`](#mainapigive_points)) |
+| `main.points.<ns>` / `main.stars.<ns>` | 💎 and ⭐ each player got from the game with namespace `<ns>`, kept for the whole event |
 | `main.vote` | Each player's vote for the next game, by `id` in `main:game all` (managed internally by MAIN) |
 
 The legacy team-VS series score lives in `main.state` as two fake players,
@@ -548,10 +548,10 @@ their `main.points` and shows them the reason in chat.
 
 `main.points` is reset at the start of every game. In `main:api/end_game`,
 `main:superstate/4/macro_bank_points` normalizes it into `main.stars` (the best
-player gets 1000 ★) with `math:normalize`, and copies both into
+player gets 1000 ⭐) with `math:normalize`, and copies both into
 `main.points.<namespace>` and `main.stars.<namespace>` for good. Only players
 online at that moment are converted. The outro always opens with a "Final scores"
-slide (`numberformat` 4, 💎 → ★) before the game's own slides. Minigames should not write to any of these objectives.
+slide (`numberformat` 4, 💎 → ⭐) before the game's own slides. Minigames should not write to any of these objectives.
 
 ---
 

@@ -76,7 +76,7 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
 
 | Tick | What happens |
 |---|---|
-| 100 | Loads `main:outro <ns>.stats` with `display[-1]` ([macro_get_outro](MAIN/data/main/function/superstate/4/macro_get_outro.mcfunction)), puts the "Final scores" slide (💎 → ★) in front, then jumps the timer to 401 |
+| 100 | Loads `main:outro <ns>.stats` with `display[-1]` ([macro_get_outro](MAIN/data/main/function/superstate/4/macro_get_outro.mcfunction)), puts the "Final scores" slide (💎 → ⭐) in front, then jumps the timer to 401 |
 | 401 | Shows one leaderboard slide (top 5 plus your own score), then sets the timer back 200 ticks. This repeats once per slide ([show_next_slide](MAIN/data/main/function/superstate/4/show_next_slide.mcfunction), [slide/](MAIN/data/main/function/superstate/4/slide/)) |
 | 402 | "Well played!" |
 | 540 | Fullscreen title wipe |
@@ -106,7 +106,7 @@ The `macro_<x>` function then runs `function $(namespace):on/<x>`.
 - **Time formatting:** put ticks in `#ticks main.temp`, then run `compute default integer main:time/<min|sec|sec_tens|sec_ones|total_sec>`. These round up. For values that round down, use `main:time/exact/...`.
 - **Integer constants:** `#-1 … #200 main.const`.
 - `main:util/reset_gamerules` resets to the event's baseline, not vanilla. `main:util/reset_player` resets a player.
-- **Points:** `function main:api/give_points {points:20,reason:"Survived round"}` as the player. It adds to `main.points`. At `end_game` those 💎 are normalized to ★ (best player = 1000) and saved in `main.points.<ns>` / `main.stars.<ns>`.
+- **Points:** `function main:api/give_points {points:20,reason:"Survived round"}` as the player. It adds to `main.points`. At `end_game` those 💎 are normalized to ⭐ (best player = 1000) and saved in `main.points.<ns>` / `main.stars.<ns>`.
 - **Groups:** `@a[tag=group.<name>]`, e.g. `@a[tag=group.kth.data]`. Read them, but don't add or remove the tags.
 - **Group math** ([math/](math/README.md)): `math:combined_score` combines a group's scores with the Kattis formula, and `math:normalize` scales scores so the best player gets a fixed target.
 
