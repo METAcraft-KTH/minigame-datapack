@@ -145,7 +145,6 @@ data modify storage main:game all append value {id:9,slot:23,namespace:"sg",game
         "",\
         {text:"- Fight for your life on KTH Campus",color:"gray",italic:false},\
         {text:"- Last player alive wins the round",color:"gray",italic:false},\
-        {text:"- Building is allowed",color:"gray",italic:false},\
         {text:"- Earn 💎 per kill and per death before you",color:"gray",italic:false},\
         {text:"- Bonus 💎 for top survivors and killers",color:"gray",italic:false},\
         {text:"- 3 rounds",color:"gray",italic:false},\

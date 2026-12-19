@@ -106,6 +106,7 @@ On loot pools, entries, and loot functions:
 |---|---|---|
 | `"conditions": [ {...} ]` | `"condition": {...}` | Takes **one** condition, not a list. If you have several, wrap them in `minecraft:all_of`. Drop empty lists (`[]`). |
 | `"functions": [ {...}, {...} ]` | `"modifier": [ {...}, {...} ]` | A list is still allowed. If there's only one, you can use the bare object. |
+| `"rolls": {"min": 1, "max": 3}` | `"rolls": {"type": "minecraft:uniform", "min": 1, "max": 3}` | Number providers need an explicit `type`. Plain numbers (`"rolls": 1`) still work. The same goes for any other number provider, such as `set_count`'s `count`. |
 
 > ⚠️ An advancement criterion's `"conditions": { ... }` block (the object after `"trigger"`) is **unchanged**. This rename only applies inside loot tables and loot functions.
 

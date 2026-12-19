@@ -1,0 +1,22 @@
+{
+    "criteria": {
+        "place": {
+            "trigger": "minecraft:item_used_on_block",
+            "conditions": {
+                "location": {
+                    "type": "minecraft:match_tool",
+                    "predicate": {
+                        "predicates": {
+                            "minecraft:custom_data": {
+                                "sg_chest_egg": true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "sg:events/place_chest_marker"
+    }
+}
