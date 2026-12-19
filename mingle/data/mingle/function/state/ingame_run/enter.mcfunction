@@ -16,8 +16,8 @@ tag @a remove mingle.player.correct
 tag @a remove mingle.winner
 tag @a remove mingle.loser
 
-# enable 8-15 random control points
-execute store result storage mingle:tmp n int 1 run random value 8..15
+# enable 4-15 random control points
+execute store result storage mingle:tmp n int 1 run random value 4..15
 function mingle:cp/enable_random with storage mingle:tmp
 
 # revive dead (and rejoined spectating) players at the map center, full health

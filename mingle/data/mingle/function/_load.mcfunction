@@ -47,12 +47,12 @@ data modify storage main:intro mingle.howtoplay append value \
     ]
 data modify storage main:intro mingle.howtoplay append value \
     [\
-        ["To find capture points, look for ",{text:"beacon beams",color:"light_purple"}],\
-        "and glowing players:",\
+        ["Capture points are marked by ",{text:"beacon beams",color:"light_purple"},"."],\
+        "To check your group, watch the players' glow color:",\
         ["",{text:"Yellow",color:"yellow",bold:true}," = need more players"],\
         ["",{text:"Green",color:"green",bold:true}," = exactly the right group size"],\
         ["",{text:"Red",color:"red",bold:true}," = too many players"],\
-        "",\
+        ["",{text:"White",color:"white",bold:true}," = not on a capture point"],\
     ]
 data modify storage main:intro mingle.howtoplay append value \
     [\
