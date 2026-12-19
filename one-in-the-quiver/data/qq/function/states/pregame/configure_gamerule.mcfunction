@@ -7,5 +7,4 @@
 
 function main:util/reset_gamerules
 gamerule fall_damage false
-gamerule show_death_messages true
 gamerule entity_drops true

@@ -17,7 +17,5 @@ effect clear @a[tag=!admin] speed
 effect clear @a[tag=!admin] weakness
 effect clear @a[tag=!admin] invisibility
 
-# respawn everyone
-scoreboard players set @a[gamemode=spectator,tag=!admin] qq.time_alive 60
-execute as @a[gamemode=spectator,tag=!admin] run tp @s @e[tag=qq.spawnpoint,tag=qq.active_arena,limit=1,sort=random]
-gamemode adventure @a[gamemode=spectator,tag=!admin]
+# everyone spectates until the next mode starts (pregame/start sets adventure again)
+gamemode spectator @a[tag=!admin]

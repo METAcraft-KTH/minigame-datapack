@@ -53,7 +53,7 @@ team modify qq.gold color gold
 team modify qq.red color red
 
 # Intro configuration consumed by MAIN
-data modify storage main:intro qq.camera_starting_coords set value "59942 111 49947"
+data modify storage main:intro qq.camera_starting_coords set value "59979 118 50051 180 0"
 data modify storage main:intro qq.player_starting_coords set value "59937 100 50024"
 data modify storage main:intro qq.howtoplay set value []
 data modify storage main:intro qq.howtoplay append value ["","Hit players to score points","","Get one arrow after each kill and on spawn","","It's pretty simple, you'll figure it out!"]

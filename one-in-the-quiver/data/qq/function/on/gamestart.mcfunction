@@ -18,6 +18,7 @@ tag @a remove qq.dead
 
 # Arm the kill trigger so a leftover grant can't block a player's kills
 advancement revoke @a only qq:on_kill
+advancement revoke @a only qq:died_to_projectile
 
 # Start gameplay loop at pregame phase
 function qq:states/pregame/start
